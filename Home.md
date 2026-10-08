@@ -9,7 +9,7 @@ Documentation for the [Librus Synergia integration](https://github.com/MichalZan
 
 - **[Weekly AI summary](Weekly-AI-summary)**: a weekly school summary written by an AI model - setup, what gets sent, troubleshooting.
 - **[Ask Assist](Ask-Assist)**: asking your voice assistant about school.
-- **[Blueprints](Blueprints)**: 29 ready-made notifications and automations, with import buttons.
+- **[Blueprints](Blueprints)**: 30 ready-made notifications and automations, with import buttons.
 
 ## Reference
 
@@ -21,6 +21,6 @@ Documentation for the [Librus Synergia integration](https://github.com/MichalZan
 
 ## Related
 
-- [Librus Synergia Cards](https://github.com/MichalZaniewicz/ha-librus-synergia-cards): 64 Lovelace cards for this integration.
+- [Librus Synergia Cards](https://github.com/MichalZaniewicz/ha-librus-synergia-cards): 65 Lovelace cards for this integration.
 - [librus-synergia](https://github.com/MichalZaniewicz/librus-synergia): the Python library behind it.
 - [Unofficial Librus API notes](https://michalzaniewicz.github.io/librus-synergia/): how the Librus API itself works.
