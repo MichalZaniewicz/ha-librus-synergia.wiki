@@ -23,7 +23,7 @@ Events and their data are on the [Events](Events) page.
 |---|---|---|
 | `sensor` | Absences | Count of real absences, excused or not (marks Librus counts as present - present, late, released ("zwolnienie") - are left out); `excused_count`/`unexcused_count`, a per-type `breakdown` with `presence_by_type`, `total_records`, `last_absence_date`, an independently computed `percentage` (works even if your school hides it), and `by_date`/`by_semester`/`by_weekday`/`by_subject` breakdowns in attributes |
 | `sensor` | Unexcused absences | Just the count of absences that still need a justification (the Absences sensor's state blends excused + unexcused); `recent_dates` in attributes, split into `awaiting_justification` (no justification sent yet) and `justification_sent` (sent, waiting for the school) |
-| `sensor` | Absence justifications | The justifications you submitted in Librus: the state is how many are still waiting for the school's decision; `accepted`/`rejected`/`pending` counts and a `recent` list (sent date, days and lessons covered, status, your message, teachers notified) in attributes |
+| `sensor` | Absence justifications | The justifications you submitted in Librus: the state is how many are still waiting for the school's decision; `accepted`/`rejected`/`pending` counts and a `recent` list (`decision`: accepted / rejected / pending, sent date, days and lessons covered, status, your message, teachers notified) in attributes |
 | `sensor` | Lowest subject attendance | Attendance percentage of the subject where it is lowest - the one to watch for the 50% rule, below which a student can be left unclassified. `subject` names it, `subjects` lists every subject (`total`/`present`/`absent`/`percentage`), `at_risk` the ones already under 50% |
 
 ## Timetable and the school day
@@ -36,6 +36,7 @@ Events and their data are on the [Events](Events) page.
 | `sensor` | School end | When the last lesson of today (or of the next school day) ends - for pick-up reminders |
 | `binary_sensor` | School day today / School day tomorrow | On when that day has lessons that aren't cancelled and isn't a free day - a condition for alarm clocks, heating schedules and the like. `first_lesson_start`/`last_lesson_end` in attributes |
 | `binary_sensor` | At school | On from the first lesson's start to the last lesson's end today, breaks included (by the timetable, not by location). Re-checked every minute |
+| `sensor` | Changes to the usual timetable | How this week and next differ from the standing weekly plan Librus keeps: the state is how many lesson slots from today on differ; `changes` lists them (date, lesson number, `kind`: `cancelled` / `missing` / `extra` / `subject` / `room` / `no_lessons`, the subject and room now and as planned, and the free day's name for a day without lessons). `unknown` until the plan has been read (once a day) |
 | `calendar` | Timetable | Lesson plan, including known cancellations and substitutions. A lesson's title says what changed - "(odwołane)", "(zastępstwo)", "(zmiana sali)" or "(przeniesiona)" - and the description adds the details: "Zastępstwo za: Chemia, Jan Kowal", "Zmiana sali: 12 → 21", "Przeniesiona z: 29.09, lekcja 3" |
 | `calendar` | Free days | The whole school year's holidays/breaks |
 
@@ -43,7 +44,7 @@ Events and their data are on the [Events](Events) page.
 
 | Type | Entity | Notes |
 |---|---|---|
-| `sensor` | Next exam | Date of the next graded assessment on the Agenda (`device_class: date`); attributes carry `days_until`, subject, category and an `upcoming` list |
+| `sensor` | Next exam | Date of the next graded assessment on the Agenda (`device_class: date`); attributes carry `days_until`, subject, category, the topics to revise (`topics`: the lessons taught in that subject since the previous test, each with date, lesson number, topic and `absent`; `topics_since`, `missed_topics`) and an `upcoming` list with the same for every test (plus `more_topics` when older topics were left out) |
 | `sensor` | Homework assignments | Count of real "zadania domowe" (distinct from the Agenda calendar's general feed below), with a `recent` attribute (id/topic/category/text/date/due date/teacher, and the subject - worked out from the teacher, since Librus doesn't say; empty when that teacher teaches more than one subject) |
 | `todo` | Homework | The homework assignments as a Home Assistant to-do list, with due dates. Ticking one off is stored in Home Assistant (Librus has no "done" flag), so it's shared across phones and family members; done items drop off 14 days after their due date |
 | `calendar` | Agenda | Tests, trips, parent meetings and other school events, prefixed with their category (e.g. "[Sprawdzian] ...") when known |

@@ -16,10 +16,18 @@ Generative AI) → the conversation agent's **Configure** → under *Control
 Home Assistant* tick **Librus Synergia** (you can keep *Assist* ticked too).
 Then pick that agent in Settings → Voice assistants.
 
-The agent gets seven read-only tools: timetable for any day, grades and
-averages, what's coming up (tests, homework, days off, timetable changes),
-attendance, behaviour, school and class info (incl. the lucky number), and
-recent messages and announcements. They answer from data the integration
+The agent gets eight read-only tools:
+
+- **Timetable** for any day.
+- **Grades** and averages, the report-card forecast, text and descriptive grades.
+- **What's coming up:** tests (each with the topics to revise since the previous test, the missed lessons marked), homework, school trips, days off, and how the timetable differs from the usual plan.
+- **Lesson topics:** what was taught, and which lessons the student missed.
+- **Attendance**, with the justifications you sent and the school's decision.
+- **Behaviour.**
+- **School and class info**, incl. the lucky number and the school's documents.
+- **Recent messages and announcements.**
+
+Questions like *"What should Ola revise for Friday's maths test?"* or *"What did she miss while she was ill?"* work too. They answer from data the integration
 already holds, so a question adds no Librus request (a timetable date
 outside the current and next week fetches that one week). Nothing is
 changed or sent to Librus. With more than one child, name the child in the
