@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia/main/docs/entities-banner.svg" alt="">
+</p>
+
 Every entity the integration creates, with its attributes. Each child (config entry) gets its own device with these entities. Some appear only when they apply: subject averages per subject, Point grades only at schools that grade in points, the weekly-summary entities only with the [weekly AI summary](Weekly-AI-summary) set up. Parts you switch off under **Configure** report `unavailable`.
 
 Events and their data are on the [Events](Events) page.
@@ -28,7 +32,7 @@ Events and their data are on the [Events](Events) page.
 |---|---|---|
 | `sensor` | Next lesson | Subject name of the next lesson that will actually take place (cancelled slots skipped); attributes carry `start`/`end`, `minutes_until`, teacher, classroom, period number and substitution flag, plus what a substitution changes: `change` (`substitution` / `room_change` / `moved`), `room_changed`, `original_classroom`, `original_subject`, `original_teacher` |
 | `sensor` | Current lesson | Subject name of the lesson happening right now (`unknown` during breaks / outside school hours); attributes include `minutes_left` and the same period detail |
-| `sensor` | School start | When the next first lesson starts (`device_class: timestamp`): today's until it starts, then the next school day's. Cancelled lessons and free days are skipped. An automation can trigger on it with an offset - see the [School Wake-Up](https://github.com/MichalZaniewicz/ha-librus-synergia#automation-blueprints) blueprint |
+| `sensor` | School start | When the next first lesson starts (`device_class: timestamp`): today's until it starts, then the next school day's. Cancelled lessons and free days are skipped. An automation can trigger on it with an offset - see the [School Wake-Up](Blueprints) blueprint |
 | `sensor` | School end | When the last lesson of today (or of the next school day) ends - for pick-up reminders |
 | `binary_sensor` | School day today / School day tomorrow | On when that day has lessons that aren't cancelled and isn't a free day - a condition for alarm clocks, heating schedules and the like. `first_lesson_start`/`last_lesson_end` in attributes |
 | `binary_sensor` | At school | On from the first lesson's start to the last lesson's end today, breaks included (by the timetable, not by location). Re-checked every minute |
@@ -57,7 +61,7 @@ Events and their data are on the [Events](Events) page.
 
 | Type | Entity | Notes |
 |---|---|---|
-| `sensor` | Unread messages | Count of unread Wiadomości in your main inbox, with sender/topic/preview for the most recent ones (including each message's `id`/`mailbox`, for the [`get_message` service](https://github.com/MichalZaniewicz/ha-librus-synergia#services)) and a `mailbox_breakdown` attribute (inbox/notes/alerts/substitutions/absences/justifications/trash unread counts). Also carries full preview content (not just a count) for three secondary mailboxes - `substitutions_recent`, `alerts_recent` and `justifications_recent`. The routine poll never marks anything read - only the message list/count endpoints are used for that. Shows `unavailable` (not `0`) if your school hasn't enabled the messages module |
+| `sensor` | Unread messages | Count of unread Wiadomości in your main inbox, with sender/topic/preview for the most recent ones (including each message's `id`/`mailbox`, for the [`get_message` service](Services)) and a `mailbox_breakdown` attribute (inbox/notes/alerts/substitutions/absences/justifications/trash unread counts). Also carries full preview content (not just a count) for three secondary mailboxes - `substitutions_recent`, `alerts_recent` and `justifications_recent`. The routine poll never marks anything read - only the message list/count endpoints are used for that. Shows `unavailable` (not `0`) if your school hasn't enabled the messages module |
 | `sensor` | Unread announcements | Count, with a `recent` attribute (subject, full content, dates) |
 | `sensor` | School documents | How many documents the school shares with parents (forms, regulations); `recent` lists them with a link that opens in Synergia |
 | `sensor` | Lucky number | The most recently published "szczęśliwy numerek" - Librus can publish the *next* school day's number a day ahead, so check the `is_today`/`day` attributes rather than assuming the state is always for today. `is_yours` says whether it's your child's class-register number, read from Librus automatically (override under **Configure**; `student_number_source` says which) |

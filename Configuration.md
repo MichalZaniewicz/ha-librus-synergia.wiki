@@ -1,0 +1,24 @@
+Settings → Devices & services → **Librus Synergia** → **Configure**. The menu has two parts: *Settings* (below) and *Weekly AI summary* (see [Weekly AI summary](Weekly-AI-summary)). With more than one child, each child's entry has its own options.
+
+## Settings
+
+| Option | Default | What it does |
+|---|---|---|
+| Poll interval | 20 minutes | How often grades, attendance, the timetable and the rest are refreshed (10-180 minutes). Keep it modest - it's an unofficial API |
+| Smart polling | off | Keeps the poll interval on school days between 06:00 and 22:00, but fetches at most hourly on days without lessons and at most every 3 hours at night |
+| Quiet hours | off, 23:00-06:00 | Nothing is fetched from Librus during this window; entities keep their last state. The window can span midnight. Even the refresh action waits while it's on |
+| Grade average shown as the sensor state | weighted | Weighted uses each grade category's weight (what Librus itself shows); arithmetic is a plain mean. Both stay available as attributes |
+| Grade forecast thresholds | `1.75, 2.75, 3.75, 4.75, 5.50` | Minimum average for a 2, 3, 4, 5 and 6. Check your school's statute (WSO) - schools use different ones. Used by the Grade forecast sensor and Grade at risk |
+| Hide subjects without grades | off | A subject's average sensor appears only with its first grade (e.g. Religia early in the year) |
+| Student's number in the class register | read from Librus | Fill in only to override it. The Lucky number sensor uses it for `is_yours` |
+| Fetch private messages (Wiadomości) | on | Off: the Unread messages sensor goes `unavailable` and no Wiadomości requests are made |
+| Fetch announcements | on | Off: the Unread announcements sensor goes `unavailable` |
+| Fetch behaviour grade | on | Off: the Behaviour grade sensor goes `unavailable` |
+| Fetch descriptive grades | on | Off: the Descriptive grades sensor goes `unavailable` |
+| Fetch free days calendar | on | Off: the Free days calendar isn't created |
+
+The `librus_synergia.refresh` action (see [Services](Services)) fetches straight away regardless of the poll interval, smart polling and the outage backoff, but not during quiet hours.
+
+## Changing the login or password
+
+Use **Reconfigure** in the entry's ⋮ menu (Settings → Devices & services) rather than deleting and re-adding the integration: entity ids, dashboards and automations stay intact. Reconfigure refuses to point an entry at a different Librus account; add a new entry for another child instead.

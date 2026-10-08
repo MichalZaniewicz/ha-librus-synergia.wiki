@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia/main/docs/ai-summary-banner.svg" alt="">
+</p>
+
 Once a week, an AI model of your choice writes a summary of the school week,
 split into sections:
 
@@ -54,7 +58,7 @@ provider you already use in Home Assistant.
    (`type: custom:librus-ai-summary-card`, no other configuration needed). It
    has tabs for the sections and its own **Generate now** button.
 5. **Get it on your phone** with the
-   [Weekly AI Summary Report](https://github.com/MichalZaniewicz/ha-librus-synergia#automation-blueprints) blueprint. It sends a
+   [Weekly AI Summary Report](Blueprints) blueprint. It sends a
    short report (headline, section statuses, to-dos) or the full text. You
    choose the sections, and can limit it to weeks that need attention.
 

@@ -1,11 +1,26 @@
-Reference pages for the [Librus Synergia integration](https://github.com/MichalZaniewicz/ha-librus-synergia) for Home Assistant. Installation, setup and the list of entities are in the [README](https://github.com/MichalZaniewicz/ha-librus-synergia#readme).
+Documentation for the [Librus Synergia integration](https://github.com/MichalZaniewicz/ha-librus-synergia) for Home Assistant.
 
-- **[Weekly AI summary](Weekly-AI-summary)**: setting up the weekly school summary written by an AI model, what gets sent, troubleshooting.
+## Getting started
+
+- **[Installation](Installation)**: installing through HACS, adding a child, and why the password is stored.
+- **[Configuration](Configuration)**: every option, with its default.
+
+## Features
+
+- **[Weekly AI summary](Weekly-AI-summary)**: a weekly school summary written by an AI model - setup, what gets sent, troubleshooting.
 - **[Ask Assist](Ask-Assist)**: asking your voice assistant about school.
-- **[Entities](Entities)**: every entity the integration creates, grouped by topic, with its attributes.
-- **[Events](Events)**: every bus event the integration fires and the data it carries, for building your own automations.
+- **[Blueprints](Blueprints)**: 28 ready-made notifications and automations, with import buttons.
 
-Related:
+## Reference
 
-- [Librus Synergia Cards](https://github.com/MichalZaniewicz/ha-librus-synergia-cards): Lovelace cards for this integration.
+- **[Entities](Entities)**: every entity, grouped by topic, with its attributes.
+- **[Events](Events)**: every bus event and the data it carries.
+- **[Services](Services)**: `refresh`, `get_message`, `get_grades`, and downloading message attachments.
+- **[How it works](How-it-works)**: the login, what happens when Librus is down, the year-long grade history.
+- **[Known limitations](Known-limitations)**: what hasn't been seen on a real account yet.
+
+## Related
+
+- [Librus Synergia Cards](https://github.com/MichalZaniewicz/ha-librus-synergia-cards): 61 Lovelace cards for this integration.
+- [librus-synergia](https://github.com/MichalZaniewicz/librus-synergia): the Python library behind it.
 - [Unofficial Librus API notes](https://michalzaniewicz.github.io/librus-synergia/): how the Librus API itself works.

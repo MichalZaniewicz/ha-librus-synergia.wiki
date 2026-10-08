@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia/main/docs/assist-banner.svg" alt="">
+</p>
+
 Turn Librus on as a tool set for your Assist conversation agent (Gemini,
 OpenAI, Claude, Ollama...) and ask about school in plain words (in any language your agent speaks), by voice or
 in the Assist chat:

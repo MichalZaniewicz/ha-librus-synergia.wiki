@@ -1,7 +1,7 @@
 
 Librus Synergia fires Home Assistant bus events for new and changed items,
 for building your own automations. The ready-made
-[blueprints](https://github.com/MichalZaniewicz/ha-librus-synergia/blob/main/README.md#automation-blueprints) wrap most of them, and each
+[blueprints](Blueprints) wrap most of them, and each
 kind also has an event entity (*New grade*, *New absence*, ...) you can pick
 in the automation editor without knowing the event name.
 
@@ -45,4 +45,4 @@ in the automation editor without knowing the event name.
 | Event | Fires when | Data |
 |---|---|---|
 | `librus_synergia_achievement_unlocked` | A milestone is reached: the first 6, 5/10/20 good grades in a row, 7/30/90 days without an absence or without a negative note. Each fires once | `id` (e.g. `good_grade_streak_10`), `title` |
-| `librus_synergia_weekly_summary` | The [weekly AI summary](https://github.com/MichalZaniewicz/ha-librus-synergia/blob/main/README.md#weekly-ai-summary) is ready | `manual`, `headline`, `status`, `sections`, `advice`, `warning`, `summary`, `week_from`, `week_to`, `audience`, `labels` |
+| `librus_synergia_weekly_summary` | The [weekly AI summary](Weekly-AI-summary) is ready | `manual`, `headline`, `status`, `sections`, `advice`, `warning`, `summary`, `week_from`, `week_to`, `audience`, `labels` |
