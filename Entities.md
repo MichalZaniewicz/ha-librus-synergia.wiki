@@ -1,4 +1,4 @@
-Every entity the integration creates, with its attributes. Each child (config entry) gets its own device with these entities. Some appear only when they apply: subject averages per subject, Point grades only at schools that grade in points, the weekly-summary entities only with the [weekly AI summary](https://github.com/MichalZaniewicz/ha-librus-synergia#weekly-ai-summary) set up. Parts you switch off under **Configure** report `unavailable`.
+Every entity the integration creates, with its attributes. Each child (config entry) gets its own device with these entities. Some appear only when they apply: subject averages per subject, Point grades only at schools that grade in points, the weekly-summary entities only with the [weekly AI summary](Weekly-AI-summary) set up. Parts you switch off under **Configure** report `unavailable`.
 
 Events and their data are on the [Events](Events) page.
 
@@ -77,7 +77,7 @@ Events and their data are on the [Events](Events) page.
 
 | Type | Entity | Notes |
 |---|---|---|
-| `sensor` | Weekly summary | Only with the [weekly AI summary](https://github.com/MichalZaniewicz/ha-librus-synergia#weekly-ai-summary) set up. The AI's headline for the week; `status`, `sections` (grades/attendance/behaviour/next_week, plus school_news if enabled - each `{status, text}`), `advice`, `warning`, `week_from`/`week_to`, `next_run` and `error` in attributes. Comes with a **Generate weekly summary** button and an **Automatic weekly summary** switch |
+| `sensor` | Weekly summary | Only with the [weekly AI summary](Weekly-AI-summary) set up. The AI's headline for the week; `status`, `sections` (grades/attendance/behaviour/next_week, plus school_news if enabled - each `{status, text}`), `advice`, `warning`, `week_from`/`week_to`, `next_run` and `error` in attributes. Comes with a **Generate weekly summary** button and an **Automatic weekly summary** switch |
 | `button` | Generate weekly summary | Only with the weekly AI summary set up: writes the summary right away |
 | `switch` | Automatic weekly summary | Only with the weekly AI summary set up: pauses or resumes the weekly schedule (the button still works) |
 
