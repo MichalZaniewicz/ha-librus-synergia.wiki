@@ -2,7 +2,6 @@ Almost everything this integration reads has been checked against a real account
 
 **Waiting for real data:**
 - **Semester and year grades, proposed and final:** the fields are in Librus's grade data and these grades are left out of averages and streaks, but none have been issued yet. The first semester ends on 2027-01-31.
-- **Descriptive grades:** the sensor is in place, but the endpoint has been empty on every check so far.
 - **Point grades:** the sensor and attributes are in place, but the field names come from another client's reading of the API; no point grade has been seen on a real account (the test school has them off).
 - **A rejected absence justification:** handled, but only accepted ones have been seen live.
 - **Behaviour grade on a points scale:** the classic scale (wz, bdb, db, popr, ndp, ng) is confirmed on a real account; the points variant some schools use has not been seen yet.
