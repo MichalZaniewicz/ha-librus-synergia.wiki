@@ -74,7 +74,8 @@ own summary, and the blueprint's title says whose it is.
   many absences are still unexcused, the topics of the lessons missed this
   week, justifications still waiting or rejected, new school documents, and
   the coming week's agenda (with the topics to revise for each test),
-  homework due, school trips, timetable changes and days off, plus your own
+  homework due (with the names of attached files), school trips, timetable
+  changes and days off, plus your own
   notes for the AI. Messages and announcements are included only if you
   turned that on. Use a local model (Ollama) if nothing should leave your
   network.
