@@ -21,7 +21,7 @@ in the automation editor without knowing the event name.
 
 | Event | Fires for | Data |
 |---|---|---|
-| `librus_synergia_new_grade` | A new grade, including a text grade and a descriptive grade | `subject_id`, `subject`, `value`, `teacher`, `category`, `weight`, `counts_to_average`, `comments` (list), `date`, `semester`, `improves` (the value of the grade a correction replaces), `kind` (`normal` / `semester_proposition` / `semester` / `final_proposition` / `final` / `text` / `descriptive`). A descriptive grade also has `skill` (the skill it is for, the same as its `category`) and `counts_to_average: false` |
+| `librus_synergia_new_grade` | A new grade, including a text grade and a descriptive grade | `subject_id`, `subject`, `value`, `teacher`, `category`, `weight`, `counts_to_average`, `comments` (list), `date`, `semester`, `improves` (the value of the grade a correction replaces), `kind` (`normal` / `semester_proposition` / `semester` / `final_proposition` / `final` / `text` / `descriptive`). A descriptive grade also has `skill` (the skill it is for, the same as its `category`) and `counts_to_average: false`. The new descriptive grading some schools use for grade 1 from 2026 fires it too, also with `kind: descriptive` |
 | `librus_synergia_new_note` | A new behaviour note | `positive`, `sentiment` (`positive` / `negative` / `neutral`), `teacher`, `text` |
 | `librus_synergia_new_absence` | A new real absence (not "present"/"late") | `date`, `type`, `excused`, `lesson_no` |
 | `librus_synergia_new_announcement` | A new notice-board announcement | `subject` |
@@ -39,6 +39,7 @@ in the automation editor without knowing the event name.
 | `librus_synergia_agenda_changed` | An upcoming Agenda entry changes or disappears from Librus | `kind` (`changed` / `removed`), `date`, `time_from`, `content`, `category_id`, `category`, `subject_id`, `subject`; for `changed` also `changed_fields` and the old values in `previous` (e.g. a test moved to another day) |
 | `librus_synergia_justification_status` | The school decides on an absence justification you sent | `status`, `previous_status`, `accepted`, `rejected`, `date_from`, `date_to`, `justified_absences`, `message`, `teachers` |
 | `librus_synergia_forecast_changed` | A subject's forecast report-card grade moves up or down | `subject_id`, `subject`, `old`, `new`, `direction` (`up` / `down`), `average`, `sixes_to_next`, `ones_to_drop` |
+| `librus_synergia_message_read` | A recipient reads a message you sent (sent in the last 30 days; the newest five are checked, at most once an hour) | `id`, `topic`, `receiver`, `group`, `read_date`, `send_date` |
 
 ## Other
 

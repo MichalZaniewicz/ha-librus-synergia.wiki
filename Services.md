@@ -45,6 +45,8 @@ The file goes straight from Librus to the browser, without being saved in
 Home Assistant and without opening the message in Librus. The companion
 Messages and Homework checklist cards do this when a file name is tapped.
 
+For a sent message (`mailbox: outbox`) it also returns `receivers`: each recipient's `name`, `group` and `read_date` (empty until they read it). Opening a sent message changes nothing in Librus.
+
 ## `librus_synergia.get_grades`
 
 Returns every grade for a student in one response, optionally filtered to
