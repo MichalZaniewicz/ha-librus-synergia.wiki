@@ -7,7 +7,7 @@ split into sections:
 
 | Section | What it covers |
 |---|---|
-| **Grades** | Every grade from the week (subject, category, weight, teacher's comment), what went well and what didn't, and how the averages moved compared with a week earlier |
+| **Grades** | Every grade from the week (subject, category, weight, teacher's comment), including text and descriptive grades, what went well and what didn't, and how the averages moved compared with a week earlier |
 | **Attendance** | Absences and lates, which subjects were missed, what still needs to be excused |
 | **Behaviour** | Notes from the week, the behaviour grade, streaks |
 | **Next week** | Tests and other agenda entries, homework due, cancelled lessons and substitutions, free days |

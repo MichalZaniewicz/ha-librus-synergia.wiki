@@ -21,7 +21,7 @@ in the automation editor without knowing the event name.
 
 | Event | Fires for | Data |
 |---|---|---|
-| `librus_synergia_new_grade` | A new grade, including a text grade | `subject_id`, `subject`, `value`, `teacher`, `category`, `weight`, `counts_to_average`, `comments` (list), `date`, `semester`, `improves` (the value of the grade a correction replaces), `kind` (`normal` / `semester_proposition` / `semester` / `final_proposition` / `final` / `text`) |
+| `librus_synergia_new_grade` | A new grade, including a text grade and a descriptive grade | `subject_id`, `subject`, `value`, `teacher`, `category`, `weight`, `counts_to_average`, `comments` (list), `date`, `semester`, `improves` (the value of the grade a correction replaces), `kind` (`normal` / `semester_proposition` / `semester` / `final_proposition` / `final` / `text` / `descriptive`). A descriptive grade also has `skill` (the skill it is for, the same as its `category`) and `counts_to_average: false` |
 | `librus_synergia_new_note` | A new behaviour note | `positive`, `sentiment` (`positive` / `negative` / `neutral`), `teacher`, `text` |
 | `librus_synergia_new_absence` | A new real absence (not "present"/"late") | `date`, `type`, `excused`, `lesson_no` |
 | `librus_synergia_new_announcement` | A new notice-board announcement | `subject` |
