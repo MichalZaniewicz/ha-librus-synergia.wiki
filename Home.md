@@ -21,6 +21,6 @@ Documentation for the [Librus Synergia integration](https://github.com/MichalZan
 
 ## Related
 
-- [Librus Synergia Cards](https://github.com/MichalZaniewicz/ha-librus-synergia-cards): 65 Lovelace cards for this integration.
+- [Librus Synergia Cards](https://github.com/MichalZaniewicz/ha-librus-synergia-cards): 66 Lovelace cards for this integration.
 - [librus-synergia](https://github.com/MichalZaniewicz/librus-synergia): the Python library behind it.
 - [Unofficial Librus API notes](https://michalzaniewicz.github.io/librus-synergia/): how the Librus API itself works.
