@@ -76,7 +76,7 @@ Events and their data are on the [Events](Events) page.
 | `sensor` | Attendance streak | Days since the last real absence - falls back to days since the school year started for a perfect-attendance student, rather than `unknown` |
 | `sensor` | Good behaviour streak | Days since the last negative behaviour note, same fallback as Attendance streak |
 | `sensor` | Good grades streak | Consecutive most-recent numeric grades of 4 or better - a non-numeric mark (`bz`/`np`/...) doesn't break it, only an actual low grade does |
-| `sensor` | Rank | A cosmetic Bronze/Silver/Gold/Diamond tier derived from your overall average (`device_class: enum`) - `points_to_next_tier` in attributes shows how much more average you need for the next one up |
+| `sensor` | Rank | A cosmetic Bronze/Silver/Gold/Diamond tier derived from your overall average (`device_class: enum`) - `points_to_next_tier` in attributes shows how much more average you need for the next one up. It also carries the badges for the Achievements card: `achievements` (every key earned so far with its `title` and `date`) and `badges` (all 20 badges with `tiers`, the `earned` dates, and `value`/`target`/`unit` for the progress towards the next tier) |
 
 ## Weekly AI summary
 
