@@ -20,12 +20,12 @@ The agent gets eight read-only tools:
 
 - **Timetable** for any day.
 - **Grades** and averages, the report-card forecast, text and descriptive grades.
-- **What's coming up:** tests (each with the topics to revise since the previous test, the missed lessons marked), homework, school trips, days off, and how the timetable differs from the usual plan.
+- **What's coming up:** tests (each with the topics to revise since the previous test, the missed lessons marked), homework (with the names of attached files), school trips, days off, and how the timetable differs from the usual plan.
 - **Lesson topics:** what was taught, and which lessons the student missed.
-- **Attendance**, with the justifications you sent and the school's decision.
+- **Attendance**, with the justifications you sent and the school's decision, and what to catch up on after the latest absence (missed lessons with their topics, homework given meanwhile).
 - **Behaviour.**
 - **School and class info**, incl. the lucky number and the school's documents.
-- **Recent messages and announcements.**
+- **Recent messages and announcements**, and the messages you sent.
 
 Questions like *"What should Ola revise for Friday's maths test?"* or *"What did she miss while she was ill?"* work too. They answer from data the integration
 already holds, so a question adds no Librus request (a timetable date

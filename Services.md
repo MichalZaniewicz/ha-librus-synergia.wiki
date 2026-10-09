@@ -24,16 +24,26 @@ from an automation that isn't a direct response to someone opening it.
 | Field | Description |
 |---|---|
 | `device_id` | The Librus Synergia device (student) to fetch from. |
-| `message_id` | The message's `id`, from the Unread messages sensor's `recent`/`substitutions_recent`/`alerts_recent`/`justifications_recent` attribute. |
-| `mailbox` | Which mailbox the message is in - defaults to `inbox`; pass the `mailbox` value from the same attribute entry (e.g. `substitutions`, `alerts`, `justifications`). |
+| `message_id` | The message's `id`, from the Unread messages sensor's `recent`/`substitutions_recent`/`alerts_recent`/`justifications_recent`/`outbox_recent`/`archive_recent` attribute. |
+| `mailbox` | Which mailbox the message is in - defaults to `inbox`; pass the `mailbox` value from the same attribute entry (e.g. `substitutions`, `alerts`, `justifications`, `outbox`, `archive/inbox`). |
 
 Returns `id`, `mailbox`, `sender`, `topic`, `content` (full text),
 `send_date`, `read_date`, `has_attachment`, and `attachments` (a list of
-`id`/`filename`). To download a file, open
-`/api/librus_synergia/attachment/<device id>/<message id>/<attachment id>` while
-logged in to Home Assistant - it passes the file straight from Librus to the
-browser without saving it in Home Assistant or opening the message in Librus.
-The companion Messages card does this when a file name is tapped.
+`id`/`filename`).
+
+### Downloading attachments
+
+While logged in to Home Assistant, open:
+
+- `/api/librus_synergia/attachment/<device id>/<message id>/<attachment id>`
+  for a message attachment,
+- `/api/librus_synergia/homework_attachment/<device id>/<attachment id>` for a
+  file attached to a homework assignment (ids from the Homework assignments
+  sensor's `recent[].attachments`).
+
+The file goes straight from Librus to the browser, without being saved in
+Home Assistant and without opening the message in Librus. The companion
+Messages and Homework checklist cards do this when a file name is tapped.
 
 ## `librus_synergia.get_grades`
 
