@@ -10,6 +10,7 @@ Settings → Devices & services → **Librus Synergia** → **Configure**. The m
 | Grade average shown as the sensor state | weighted | Weighted uses each grade category's weight (what Librus itself shows); arithmetic is a plain mean. Both stay available as attributes |
 | Grade forecast thresholds | `1.75, 2.75, 3.75, 4.75, 5.50` | Minimum average for a 2, 3, 4, 5 and 6. Check your school's statute (WSO) - schools use different ones. Used by the Grade forecast sensor and Grade at risk |
 | Hide subjects without grades | off | A subject's average sensor appears only with its first grade (e.g. Religia early in the year) |
+| Merge lessons held at the same time | on | Lessons with the same start and end (a subject plus Wspomaganie, split groups) are one Timetable calendar entry, e.g. "Edukacja wczesnoszkolna + Wspomaganie", with all teachers and rooms. A cancelled lesson and its substitution always stay separate |
 | Student's number in the class register | read from Librus | Fill in only to override it. The Lucky number sensor uses it for `is_yours` |
 | Fetch private messages (Wiadomości) | on | Off: the Unread messages sensor goes `unavailable` and no Wiadomości requests are made |
 | Fetch announcements | on | Off: the Unread announcements sensor goes `unavailable` |
