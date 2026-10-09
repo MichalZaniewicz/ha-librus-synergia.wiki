@@ -6,7 +6,6 @@ Almost everything this integration reads has been checked against a real account
 - **Point grades:** the sensor and attributes are in place, but the field names come from another client's reading of the API; no point grade has been seen on a real account (the test school has them off).
 - **A rejected absence justification:** handled, but only accepted ones have been seen live.
 - **Behaviour grade on a points scale:** the classic scale (wz, bdb, db, popr, ndp, ng) is confirmed on a real account; the points variant some schools use has not been seen yet.
-- **Homework attachments:** listed and downloadable, but no teacher has attached a file on the test account yet, so the list's field names and the download path come from another client's reading of Synergia.
 - **Grade corrections ("poprawy"):** the link from a correction to the grade it replaces comes from another client's reading of the API; no correction has appeared on the test account yet.
 
 **Deliberately not supported:**
