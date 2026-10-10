@@ -6,6 +6,7 @@ Almost everything this integration reads has been checked against a real account
 - **A rejected absence justification:** handled, but only accepted ones have been seen live.
 - **Behaviour grade on a points scale:** the classic scale (wz, bdb, db, popr, ndp, ng) is confirmed on a real account; the points variant some schools use has not been seen yet.
 - **Grade corrections ("poprawy"):** the link from a correction to the grade it replaces comes from another client's reading of the API; no correction has appeared on the test account yet.
+- **Substitutions on a kindergarten account:** only the ordinary planned entry type has been seen, so a substitution currently shows twice, both entries marked as a substitution. The diagnostics file's `kindergarten` section lists the entry types and field shapes (no names or ids) - attaching it to an issue is what's needed to fix this.
 
 **Deliberately not supported:**
 - **Virtual classes.** The client can fetch them, but nothing references a virtual-class id, so no entity uses them.
