@@ -8,6 +8,7 @@
 - [Weekly AI summary](Weekly-AI-summary)
 - [Ask Assist](Ask-Assist)
 - [Blueprints](Blueprints)
+- [Automation ideas](Automation-ideas)
 
 **Reference**
 - [Entities](Entities)

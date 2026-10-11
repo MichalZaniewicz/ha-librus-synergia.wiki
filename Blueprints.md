@@ -5,7 +5,7 @@
 Ready-to-import blueprints under
 [`blueprints/automation/librus_synergia/`](https://github.com/MichalZaniewicz/ha-librus-synergia/tree/main/blueprints/automation/librus_synergia) wrap
 the integration's [events](Events) so you don't have to write the YAML yourself - each just asks for an
-*action* (e.g. "Send a notification"):
+*action* (e.g. "Send a notification") - see [Automation ideas](Automation-ideas) for what to put there, plus recipes you can paste as they are:
 
 | Blueprint | What it does | |
 | --- | --- | --- |
