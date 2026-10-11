@@ -1,4 +1,4 @@
-Sixteen ideas for what to do with your child's school data at home, from the morning alarm to Sunday evening. Eight of them use a ready-made [blueprint](Blueprints): import it, pick your entities and add an action. The other eight are short automations you can paste below. The [ideas film in the README](https://github.com/MichalZaniewicz/ha-librus-synergia#ideas-for-your-automations) shows all sixteen in four minutes.
+Sixteen ideas for what to do with your child's school data at home, from the morning alarm to Sunday evening. Eight of them use a ready-made [blueprint](Blueprints): import it, pick your entities and add an action. The other eight are short automations you can paste below. The [4-minute ideas film](https://github.com/user-attachments/assets/23d96479-4d19-40b7-97f9-d6cc70f4e341) shows all sixteen (English voice-over, Polish subtitles; it's also in the [README](https://github.com/MichalZaniewicz/ha-librus-synergia#ideas-for-your-automations)).
 
 **Before you paste anything**
 
