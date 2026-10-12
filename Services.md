@@ -72,9 +72,9 @@ Three services write to Wiadomości from the parent's account. Sending is
 **off by default**: turn on **Allow sending messages (beta)** under the
 integration's **Configure**. A message goes to a real person, so:
 
-- it is sent **once, never retried** - when Librus doesn't confirm it, the
-  error says whether it may have gone out; check the sent messages before
-  trying again,
+- it is sent **once, never retried** - when Librus doesn't answer (or
+  answers with a server error), the error says it may have gone out and the
+  sent messages are fetched at once; check them before trying again,
 - at most **10 messages an hour** per student,
 - a recipient that matches more than one person is refused, never guessed,
 - `dry_run: true` shows who would get what without sending (it works with
@@ -82,9 +82,12 @@ integration's **Configure**. A message goes to a real person, so:
 - Assist and the weekly AI summary can't send.
 
 > [!NOTE]
-> Beta: the send, reply and withdraw requests follow Librus's own web app,
-> but haven't been confirmed on many accounts yet. Report anything odd in the
-> issues.
+> Beta: a reply in a thread has been confirmed on a live account; new
+> messages and withdrawing follow Librus's own web app but haven't been
+> confirmed on many accounts yet. If the recipient list looks wrong (e.g. a
+> kindergarten account), the integration's downloaded diagnostics list the
+> recipient groups Librus offers the account (`message_recipients`, no
+> names) - attach them to an issue.
 
 ### `librus_synergia.get_message_recipients`
 
@@ -104,7 +107,9 @@ teachers, the secretary's office and other staff - with `account_id`, `name`,
 | `reply_to` | Optional - a received message's `id` (from the Unread messages sensor's `recent`): the message goes to its sender, **in its thread**. Opening the message to find the sender marks it read. |
 | `dry_run` | Optional - only return who it would go to and what. |
 
-Returns `sent`, `message_id`, `to` (names), `topic` and `reply_to`.
+Returns `sent`, `message_id`, `to` (names), `topic` and `reply_to`. A reply's
+`message_id` is `null`: Librus doesn't return the id for a reply (the reply
+itself shows in the sent messages).
 
 ```yaml
 action: librus_synergia.send_message
