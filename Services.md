@@ -65,3 +65,63 @@ Returns `grades` (a list of `subject`, `subject_id`, `value`, `category`,
 first) and `count`, plus `text_grades`, `descriptive_grades` (with the
 `skill` each one is for), and `point_grades` with `points_percentage` when
 the student has any.
+
+## Writing messages (beta)
+
+Three services write to Wiadomości from the parent's account. Sending is
+**off by default**: turn on the **Message sending (beta)** switch on the
+student's device (or "Allow sending messages" under **Configure**). A message
+goes to a real person, so:
+
+- it is sent **once, never retried** - when Librus doesn't confirm it, the
+  error says whether it may have gone out; check the sent messages before
+  trying again,
+- at most **10 messages an hour** per student,
+- a recipient that matches more than one person is refused, never guessed,
+- `dry_run: true` shows who would get what without sending (it works with
+  sending off),
+- Assist and the weekly AI summary can't send.
+
+> [!NOTE]
+> Beta: the send, reply and withdraw requests follow Librus's own web app,
+> but haven't been confirmed on many accounts yet. Report anything odd in the
+> issues.
+
+### `librus_synergia.get_message_recipients`
+
+Read-only. Returns `recipients`: everyone a message can go to - the class
+tutor, the teachers (each with the `subjects` they teach the student), head
+teachers, the secretary's office and other staff - with `account_id`, `name`,
+`group`, `group_name`, `subjects`, `available` and `return_at`.
+
+### `librus_synergia.send_message`
+
+| Field | Description |
+|---|---|
+| `device_id` | The student whose parent account sends it. |
+| `recipient` | Who gets it - one or more of: `wychowawca` (the class tutor), `sekretariat`, a subject (its teacher, e.g. `Matematyka` or `matem`), part of a name, or an `account_id` from `get_message_recipients`. Not used with `reply_to`. |
+| `topic` | The subject line. Required for a new message; with `reply_to` it defaults to "Re: <topic>". |
+| `message` | The text. Plain text; new lines are kept. |
+| `reply_to` | Optional - a received message's `id` (from the Unread messages sensor's `recent`): the message goes to its sender, **in its thread**. Opening the message to find the sender marks it read. |
+| `dry_run` | Optional - only return who it would go to and what. |
+
+Returns `sent`, `message_id`, `to` (names), `topic` and `reply_to`.
+
+```yaml
+action: librus_synergia.send_message
+data:
+  device_id: <the student's device>
+  recipient: wychowawca
+  topic: Nieobecność jutro
+  message: |
+    Dzień dobry,
+    jutro Ola będzie nieobecna z powodu wizyty u lekarza.
+response_variable: sent
+```
+
+### `librus_synergia.withdraw_message`
+
+Withdraws a message you sent, while Librus still allows it (when exactly
+it stops allowing that isn't known yet). Fields: `device_id`, `message_id` (`message_id` from
+`send_message`, or `id` in the Unread messages sensor's `outbox_recent`).
+
