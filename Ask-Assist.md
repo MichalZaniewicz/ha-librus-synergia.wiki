@@ -24,7 +24,7 @@ The agent gets eight read-only tools:
 - **Lesson topics:** what was taught, and which lessons the student missed.
 - **Attendance**, with the justifications you sent and the school's decision, and what to catch up on after the latest absence (missed lessons with their topics, homework given meanwhile).
 - **Behaviour.**
-- **School and class info**, incl. the lucky number and the school's documents.
+- **School and class info**, incl. the lucky number, the school's documents, the books lent by the school library and how many lessons were cancelled or covered by a substitute this school year.
 - **Recent messages and announcements**, and the messages you sent.
 
 Questions like *"What should Ola revise for Friday's maths test?"* or *"What did she miss while she was ill?"* work too. They answer from data the integration

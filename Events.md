@@ -30,6 +30,7 @@ in the automation editor without knowing the event name.
 | `librus_synergia_new_homework_assignment` | A new real homework assignment ("zadanie domowe") | `topic`, `text` (first 500 characters), `date`, `due_date`, `teacher`, `subject_id`, `subject` (worked out from the teacher; empty when that teacher teaches more than one subject) |
 | `librus_synergia_new_school_trip` | A new school trip | `destination`, `route`, `transport`, `date_from`, `date_to`, `coordinator` |
 | `librus_synergia_new_school_document` | A new document the school shares with parents | `name`, `added`, `url` |
+| `librus_synergia_library_changed` | The school library lent the student a book, or got one back | `action` (`lent` / `returned`), `id`, `title`, `author`, `lent_on` |
 
 ## Changes
 
