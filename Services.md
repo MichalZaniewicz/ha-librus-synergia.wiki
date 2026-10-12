@@ -93,8 +93,13 @@ integration's **Configure**. A message goes to a real person, so:
 
 Read-only. Returns `recipients`: everyone a message can go to - the class
 tutor, the teachers (each with the `subjects` they teach the student), head
-teachers, the secretary's office and other staff - with `account_id`, `name`,
-`group`, `group_name`, `subjects`, `available` and `return_at`.
+teachers, the secretary's office and every other staff group Librus offers
+the account (e.g. "Logopeda") - with `account_id`, `name`, `group`,
+`group_name`, `subjects`, `available` and `return_at`. Parent councils, your
+own custom groups and Librus's support account are left out. A kindergarten
+account is offered no tutors group; the tutor of the child's group is found
+by name among the teachers and listed as `tutors`. Kindergarten accounts get
+no `subjects` (Librus refuses that list there).
 
 ### `librus_synergia.send_message`
 
