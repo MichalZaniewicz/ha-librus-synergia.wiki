@@ -19,7 +19,7 @@ Then pick that agent in Settings → Voice assistants.
 The agent gets eight read-only tools:
 
 - **Timetable** for any day.
-- **Grades** and averages, the report-card forecast, text and descriptive grades.
+- **Grades** and averages, the report-card forecast, text, descriptive and point grades.
 - **What's coming up:** tests (each with the topics to revise since the previous test, the missed lessons marked), homework (with the names of attached files), school trips, days off, and how the timetable differs from the usual plan.
 - **Lesson topics:** what was taught, and which lessons the student missed.
 - **Attendance**, with the justifications you sent and the school's decision, and what to catch up on after the latest absence (missed lessons with their topics, homework given meanwhile).

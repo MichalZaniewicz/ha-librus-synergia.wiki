@@ -8,7 +8,7 @@ split into sections:
 | Section | What it covers |
 |---|---|
 | **Grades** | Every grade from the week (subject, category, weight, teacher's comment), including text and descriptive grades, what went well and what didn't, and how the averages moved compared with a week earlier |
-| **Attendance** | Absences and lates, which subjects were missed, what still needs to be excused |
+| **Attendance** | Absences and lates, which subjects were missed, what still needs to be excused, lessons the school cancelled or covered with a substitute |
 | **Behaviour** | Notes from the week, the behaviour grade, streaks |
 | **Next week** | Tests and other agenda entries, homework due, cancelled lessons and substitutions, free days |
 | **From the school** (optional) | The important points of the week's messages and announcements: meetings, trips, payments, deadlines |
@@ -72,7 +72,9 @@ own summary, and the blueprint's title says whose it is.
   teachers' names and comments), the averages and the grade forecast, the
   week's attendance, behaviour notes and the behaviour grade, streaks, how
   many absences are still unexcused, the topics of the lessons missed this
-  week, justifications still waiting or rejected, new school documents, and
+  week, justifications still waiting or rejected, the lessons the school
+  cancelled or covered with a substitute (this week and the year's totals),
+  new school documents, and
   the coming week's agenda (with the topics to revise for each test),
   homework due (with the names of attached files), school trips, timetable
   changes and days off, plus your own
