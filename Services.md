@@ -69,9 +69,8 @@ the student has any.
 ## Writing messages (beta)
 
 Three services write to Wiadomości from the parent's account. Sending is
-**off by default**: turn on the **Message sending (beta)** switch on the
-student's device (or "Allow sending messages" under **Configure**). A message
-goes to a real person, so:
+**off by default**: turn on **Allow sending messages (beta)** under the
+integration's **Configure**. A message goes to a real person, so:
 
 - it is sent **once, never retried** - when Librus doesn't confirm it, the
   error says whether it may have gone out; check the sent messages before

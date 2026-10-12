@@ -13,7 +13,7 @@ Settings → Devices & services → **Librus Synergia** → **Configure**. The m
 | Merge lessons held at the same time | on | Lessons with the same start and end (a subject plus Wspomaganie, split groups) are one Timetable calendar entry, e.g. "Edukacja wczesnoszkolna + Wspomaganie", with all teachers and rooms. A cancelled lesson and its substitution always stay separate |
 | Student's number in the class register | read from Librus | Fill in only to override it. The Lucky number sensor uses it for `is_yours` |
 | Fetch private messages (Wiadomości) | on | Off: the Unread messages sensor goes `unavailable` and no Wiadomości requests are made |
-| Allow sending messages | off | On: the [`send_message` / `withdraw_message` services](Services#writing-messages-beta) may write to teachers and the school. The same setting as the **Message sending (beta)** switch. Changing it doesn't reload the integration |
+| Allow sending messages (beta) | off | On: the [`send_message` / `withdraw_message` services](Services#writing-messages-beta) and the Messages card's Reply / Write may write to teachers and the school. Changing it doesn't reload the integration; the Unread messages sensor shows it as `sending_enabled` |
 | Fetch announcements | on | Off: the Unread announcements sensor goes `unavailable` |
 | Fetch behaviour grade | on | Off: the Behaviour grade sensor goes `unavailable` |
 | Fetch descriptive grades | on | Off: the Descriptive grades sensor goes `unavailable` |
