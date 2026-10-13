@@ -39,7 +39,7 @@ in the automation editor without knowing the event name.
 | `librus_synergia_timetable_changed` | A lesson today or later newly turns up cancelled or as a substitution | `date`, `lesson_no`, `kind` (`canceled` / `substitution`), `subject_id`, `subject`, `hour_from`, `teacher`, `change` (`canceled` / `substitution` / `room_change` / `moved`), `room_changed`, `classroom`, `original_classroom`, `original_subject`, `original_teacher`, `original_date`, `original_lesson_no` |
 | `librus_synergia_agenda_changed` | An upcoming Agenda entry changes or disappears from Librus | `kind` (`changed` / `removed`), `date`, `time_from`, `content`, `category_id`, `category`, `subject_id`, `subject`; for `changed` also `changed_fields` and the old values in `previous` (e.g. a test moved to another day) |
 | `librus_synergia_justification_status` | The school decides on an absence justification you sent | `status`, `previous_status`, `accepted`, `rejected`, `date_from`, `date_to`, `justified_absences`, `message`, `teachers` |
-| `librus_synergia_forecast_changed` | A subject's forecast report-card grade moves up or down | `subject_id`, `subject`, `old`, `new`, `direction` (`up` / `down`), `average`, `sixes_to_next`, `ones_to_drop` |
+| `librus_synergia_forecast_changed` | A subject's forecast report-card grade moves up or down | `subject_id`, `subject`, `old`, `new`, `direction` (`up` / `down`), `average`, `percentage` (set only for a point-graded subject - then `average` is that percentage too), `sixes_to_next`, `ones_to_drop` |
 | `librus_synergia_message_read` | A recipient reads a message you sent (sent in the last 30 days; the newest five are checked, at most once an hour) | `id`, `topic`, `receiver`, `group`, `read_date`, `send_date` |
 
 ## Other
