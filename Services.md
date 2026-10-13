@@ -66,6 +66,21 @@ first) and `count`, plus `text_grades`, `descriptive_grades` (with the
 `skill` each one is for), and `point_grades` with `points_percentage` when
 the student has any.
 
+## `librus_synergia.mark_announcement_read`
+
+Marks school notices read in Librus, the same as opening them there. The
+notices show read straight away, and the next refresh brings Librus's own
+state. The Announcements card calls it when you open an unread notice and
+from its "mark all read" button.
+
+| Field | Description |
+|---|---|
+| `device_id` | The Librus Synergia device (student). |
+| `announcement_id` | Optional - one or more notice ids (`id` in the Unread announcements sensor's `notices`). Leave it out to mark every unread notice. |
+
+Returns `marked`, the ids marked read. If Librus refuses one, the action
+fails and the notices marked before it stay read.
+
 ## Writing messages (beta)
 
 Three services write to Wiadomości from the parent's account. Sending is
