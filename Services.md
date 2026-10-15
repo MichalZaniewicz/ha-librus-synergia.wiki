@@ -83,7 +83,7 @@ fails and the notices marked before it stay read.
 
 ## `librus_synergia.mark_message_read`
 
-Marks Wiadomości messages read (0.12.21+). Wiadomości has no separate "mark read"
+Marks Wiadomości messages read (0.12.22+). Wiadomości has no separate "mark read"
 call, so each message is opened, exactly as reading it in Librus does (the
 content isn't returned). The unread count drops straight away; the next
 refresh brings Librus's own counts. The Messages card calls it from the
