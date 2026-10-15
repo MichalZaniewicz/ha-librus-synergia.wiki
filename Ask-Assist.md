@@ -22,7 +22,7 @@ The agent gets eight read-only tools:
 - **Grades** and averages, the report-card forecast, text, descriptive and point grades.
 - **What's coming up:** tests (each with the topics to revise since the previous test, the missed lessons marked), homework (with the names of attached files), school trips, days off, and how the timetable differs from the usual plan.
 - **Lesson topics:** what was taught, and which lessons the student missed.
-- **Attendance**, with the justifications you sent and the school's decision, and what to catch up on after the latest absence (missed lessons with their topics, homework given meanwhile).
+- **Attendance**, with the justifications you sent and the school's decision, and what to catch up on after the latest absence (missed lessons with their topics, homework given meanwhile), and how many more lessons can be missed in each subject this semester before more than half are missed ("How many more maths lessons can she miss?").
 - **Behaviour.**
 - **School and class info**, incl. the lucky number, the school's documents, the books lent by the school library and how many lessons were cancelled or covered by a substitute this school year.
 - **Recent messages and announcements**, and the messages you sent.

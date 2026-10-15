@@ -81,6 +81,23 @@ from its "mark all read" button.
 Returns `marked`, the ids marked read. If Librus refuses one, the action
 fails and the notices marked before it stay read.
 
+## `librus_synergia.mark_message_read`
+
+Marks Wiadomości messages read (0.12.21+). Wiadomości has no separate "mark read"
+call, so each message is opened, exactly as reading it in Librus does (the
+content isn't returned). The unread count drops straight away; the next
+refresh brings Librus's own counts. The Messages card calls it from the
+envelope button on an unread message and from **Mark all as read**.
+
+| Field | Description |
+|---|---|
+| `device_id` | The Librus Synergia device (student). |
+| `message_id` | Optional - one or more message ids (`id` in the Unread messages sensor's `recent`, or a mailbox's own `..._recent`). Leave it out to mark every unread message on that mailbox's list. |
+| `mailbox` | Optional - `inbox` (default), `substitutions`, `alerts`, `justifications` or `archive/inbox`. |
+
+Returns `marked`, the ids marked read. If Librus refuses one, the action
+fails and the messages marked before it stay read.
+
 ## Writing messages (beta)
 
 Three services write to Wiadomości from the parent's account. Sending is
