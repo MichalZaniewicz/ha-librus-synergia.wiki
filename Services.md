@@ -98,6 +98,46 @@ envelope button on an unread message and from **Mark all as read**.
 Returns `marked`, the ids marked read. If Librus refuses one, the action
 fails and the messages marked before it stay read.
 
+## `librus_synergia.sync_calendar`
+
+Copies tests, trips, meetings and days off into another calendar - a family
+Google Calendar, a Local Calendar - and keeps the copies up to date
+(0.12.27+). A test moved to another day is moved there too, a cancelled one
+is removed. Each copy ends its description with a short tag,
+`[librus-sync:3f9a1c:a1234]` (student, Librus entry): only tagged copies of
+this student are ever changed, so events people added by hand and another
+child's copies are safe, and two children can share one calendar. Days
+before today are never touched. Reads the data already fetched - no extra
+request to Librus.
+
+The [Copy School Events to a Calendar](Blueprints) blueprint runs it daily,
+after a new Agenda entry and when an entry changes.
+
+| Field | Description |
+|---|---|
+| `device_id` | The Librus Synergia device (student). |
+| `target_calendar` | The calendar to copy into. It must allow adding events from Home Assistant; moving and removing also need it to allow editing and deleting events (Google Calendar and Local Calendar do). Otherwise new entries are still added and old ones stay (counted as `not_removable`). |
+| `days` | Optional - how many days ahead, from today (default 30, up to 180). |
+| `categories` | Optional - comma-separated words matched against the Agenda category, e.g. `sprawdzian, kartkówka, wycieczka, zebranie` (case and Polish letters don't matter; part of a word is enough). Parent-teacher meetings count as `zebranie`. Leave it out to copy every entry. |
+| `free_days` | Optional - also copy days off that fall on a weekday (default on). A day that frees only some lessons is copied with its own title, e.g. "Rekolekcje (lekcje 3–4)". |
+| `prefix` | Optional - put in front of every title, e.g. `Ola:` when several children share the calendar. |
+| `dry_run` | Optional - only return what would change. |
+
+Returns `created`, `updated`, `deleted`, `adopted` (copies made earlier
+without a tag - same title, same day - taken over instead of added
+again), `unchanged`, `not_removable` and `errors`; with `dry_run` also
+`planned` (each change with its title).
+
+```yaml
+action: librus_synergia.sync_calendar
+data:
+  device_id: 1234567890abcdef
+  target_calendar: calendar.family
+  categories: sprawdzian, kartkówka, wycieczka, zebranie
+  prefix: "Ola:"
+response_variable: result
+```
+
 ## Writing messages (beta)
 
 Three services write to Wiadomości from the parent's account. Sending is
