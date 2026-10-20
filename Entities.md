@@ -6,6 +6,8 @@ Every entity the integration creates, with its attributes. Each child (config en
 
 Events and their data are on the [Events](Events) page.
 
+**Icons follow the state** (the ones that depend on a number need Home Assistant 2025.6 or newer; older versions show the plain icon there): the averages and the grade forecast show the grade they point to (a circled 1-6), Rank shows its tier (medal, trophy, gold trophy, diamond), the count sensors switch to a calm icon at 0 (no unread messages, no unexcused absences, no changes to the plan, no homework), the streaks show a flame that goes out at 0, Lowest subject attendance turns to a warning below 75% and below 50%, Connection status shows a broken link while Librus isn't answering, the lucky number shows a party popper on the student's own number, and the school-day sensors show a sofa on a day off. Every action has its own icon in the actions list too.
+
 ## Grades
 
 | Type | Entity | Notes |
