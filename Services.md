@@ -102,7 +102,7 @@ fails and the messages marked before it stay read.
 
 Copies tests, trips, meetings and days off into another calendar - a family
 Google Calendar, a Local Calendar - and keeps the copies up to date
-(0.12.27+). A test moved to another day is moved there too, a cancelled one
+(0.12.28+). A test moved to another day is moved there too, a cancelled one
 is removed. Each copy ends its description with a short tag,
 `[librus-sync:3f9a1c:a1234]` (student, Librus entry): only tagged copies of
 this student are ever changed, so events people added by hand and another
