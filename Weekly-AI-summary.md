@@ -42,7 +42,7 @@ provider you already use in Home Assistant.
    | Field | What to choose |
    |---|---|
    | **AI model** | The AI Task entity from step 1. Leave it empty to turn the feature off |
-   | **Written to** | **Parent**: third person, with what you can do. **Student**: written to your child directly, encouraging |
+   | **Written to** | **Parent**: third person, with what you can do. **Student**: written to your child directly, encouraging. **Parent and student** (0.12.30+): two separate texts each week, one for each - see below |
    | **Day** and **Time** | When the weekly summary is written (default Sunday 18:00). It covers the 7 days up to that day and previews the 7 days after |
    | **Include messages and announcements** | Off by default. On adds the *From the school* section, but then private messages and school announcements are sent to the AI provider |
    | **Your notes for the AI** | Optional context, e.g. *"Eighth-grade exam this year, chemistry is the weaker subject"* |
@@ -65,6 +65,19 @@ provider you already use in Home Assistant.
 With more than one child, set it up on each child's entry. Each one gets its
 own summary, and the blueprint's title says whose it is.
 
+### One for you, one for your child
+
+Pick **Written to: Parent and student** (0.12.30+) to get two texts each
+week: one written to you, one written to your child. Then import the
+[Weekly AI Summary Report](Blueprints) blueprint twice: one automation
+sends to your phone with **Version: For the parent**, the other to your
+child's phone with **Version: For the student**. An automation left at
+**Any** sends both texts.
+
+On a dashboard, the **Weekly summary** sensor shows the parent's text; the
+student's is in its `versions` attribute. This costs two AI requests a week
+instead of one.
+
 ### What gets sent, and when
 
 - Only data the integration already has: no extra Librus requests. The AI
@@ -81,13 +94,14 @@ own summary, and the blueprint's title says whose it is.
   notes for the AI. Messages and announcements are included only if you
   turned that on. Use a local model (Ollama) if nothing should leave your
   network.
-- **One request a week**, plus any time you press the button. A run missed
+- **One request a week** (two with *Parent and student*), plus any time you press the button. A run missed
   because Home Assistant was off is made up within 2 days. A week with no
   lessons and nothing coming up (holidays) is skipped, so it costs nothing.
 - The **Automatic weekly summary** switch pauses the schedule; the button
   still works.
 - The result is stored, so a restart does not pay for the same summary twice.
-  A new summary fires the `librus_synergia_weekly_summary` event.
+  A new summary fires the `librus_synergia_weekly_summary` event (once per
+  text, with `audience` saying whose it is).
 
 ### If something doesn't work
 

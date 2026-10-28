@@ -87,7 +87,7 @@ Events and their data are on the [Events](Events) page.
 
 | Type | Entity | Notes |
 |---|---|---|
-| `sensor` | Weekly summary | Only with the [weekly AI summary](Weekly-AI-summary) set up. The AI's headline for the week; `status`, `sections` (grades/attendance/behaviour/next_week, plus school_news if enabled - each `{status, text}`), `advice`, `warning`, `week_from`/`week_to`, `next_run` and `error` in attributes. Comes with a **Generate weekly summary** button and an **Automatic weekly summary** switch |
+| `sensor` | Weekly summary | Only with the [weekly AI summary](Weekly-AI-summary) set up. The AI's headline for the week; `status`, `sections` (grades/attendance/behaviour/next_week, plus school_news if enabled - each `{status, text}`), `advice`, `warning`, `week_from`/`week_to`, `next_run` and `error` in attributes. With *Written to: Parent and student* (0.12.30+) these are the parent's text and `versions` holds both (`{parent, student}`, each with `headline`, `status`, `sections`, `summary`, `advice`, `warning`). Comes with a **Generate weekly summary** button and an **Automatic weekly summary** switch |
 | `button` | Generate weekly summary | Only with the weekly AI summary set up: writes the summary right away |
 | `switch` | Automatic weekly summary | Only with the weekly AI summary set up: pauses or resumes the weekly schedule (the button still works) |
 
