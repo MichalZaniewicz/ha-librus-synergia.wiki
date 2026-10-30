@@ -11,7 +11,9 @@ in the automation editor without knowing the event name.
   automation can serve several children.
 - **Nothing fires on the very first sync** after setup: that run only records
   what's already there. What has been announced is saved, so something that
-  arrives while Home Assistant is off still fires once it's back.
+  arrives while Home Assistant is off still fires once it's back. From the next release after 0.12.34, events
+  found while Home Assistant is still starting are held until it has started
+  (automations armed), then fired in order - before, they could be lost.
 - Subject, teacher and category ids come with their resolved names
   (`subject_id` + `subject`, ...), so an automation doesn't need its own
   lookup.
