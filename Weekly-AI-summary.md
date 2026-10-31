@@ -122,7 +122,7 @@ instead of one.
   **maximum tokens** to about 8000. You pay for the tokens the model
   actually writes, not for the limit. Turning thinking off also helps and
   makes the summary cheaper. The data sent to the AI is a few thousand
-  tokens and doesn't need any limit. Versions after 0.12.35 add this hint
+  tokens and doesn't need any limit. Versions from 0.12.37 add this hint
   to the error itself.
 - **The summary is in the wrong language:** set **Language** under
   *Configure → Weekly AI summary* (0.12.32+), then press
