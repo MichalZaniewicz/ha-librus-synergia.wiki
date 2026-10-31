@@ -112,6 +112,18 @@ instead of one.
 - **The sensor stays empty after pressing the button:** look at its `error`
   attribute. It holds the provider's message, e.g. an exhausted quota or a
   wrong API key.
+- **"Reached the output token limit" (or a similar max-tokens error):** the
+  answer didn't fit in the provider's limit. The summary is a few sections of
+  text, and with thinking turned on the model's reasoning counts against the
+  same limit. Claude's default of 3000 tokens is often too little, especially
+  in Polish. Go to *Settings → Devices & services → your AI provider →* the
+  **AI Task** entry (it has its own settings, separate from the conversation
+  agent) *→ Configure*, untick the recommended model settings and raise the
+  **maximum tokens** to about 8000. You pay for the tokens the model
+  actually writes, not for the limit. Turning thinking off also helps and
+  makes the summary cheaper. The data sent to the AI is a few thousand
+  tokens and doesn't need any limit. Versions after 0.12.35 add this hint
+  to the error itself.
 - **The summary is in the wrong language:** set **Language** under
   *Configure → Weekly AI summary* (0.12.32+), then press
   **Generate weekly summary**. *Automatic* follows Home Assistant's server
