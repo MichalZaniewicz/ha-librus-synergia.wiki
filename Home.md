@@ -9,13 +9,13 @@ Documentation for the [Librus Synergia integration](https://github.com/MichalZan
 
 - **[Weekly AI summary](Weekly-AI-summary)**: a weekly school summary written by an AI model - setup, what gets sent, troubleshooting.
 - **[Ask Assist](Ask-Assist)**: asking your voice assistant about school.
-- **[Blueprints](Blueprints)**: 36 ready-made notifications and automations, with import buttons.
+- **[Blueprints](Blueprints)**: 37 ready-made notifications and automations, with import buttons.
 - **[Automation ideas](Automation-ideas)**: 16 ideas from the morning alarm to Sunday evening, with the code for each.
 
 ## Reference
 
 - **[Entities](Entities)**: every entity, grouped by topic, with its attributes.
-- **[Events](Events)**: every bus event and the data it carries.
+- **[Events](Events)**: every bus event and the data it carries, and the Librus triggers and conditions in the automation editor.
 - **[Services](Services)**: `refresh`, `get_message`, `get_grades`, and downloading message attachments.
 - **[How it works](How-it-works)**: the login, what happens when Librus is down, the year-long grade history.
 - **[Known limitations](Known-limitations)**: what hasn't been seen on a real account yet.

@@ -8,7 +8,9 @@ in the automation editor without knowing the event name.
 ## Common rules
 
 - **Every event** carries `entry_id` and `student` (the child's name), so one
-  automation can serve several children.
+  automation can serve several children, and (versions after 0.12.37)
+  `device_id`, the student's device - the logbook shows the event on that
+  device's page too.
 - **Nothing fires on the very first sync** after setup: that run only records
   what's already there. What has been announced is saved, so something that
   arrives while Home Assistant is off still fires once it's back. Since 0.12.35, events found while
@@ -18,6 +20,56 @@ in the automation editor without knowing the event name.
   (`subject_id` + `subject`, ...), so an automation doesn't need its own
   lookup.
 - `id` is Librus's id of the item (a string for some kinds).
+
+## In the automation editor
+
+Versions after 0.12.37, on Home Assistant 2025.12 or newer: every event above is also
+a **Librus trigger** in the automation editor's list (*New grade*,
+*Timetable change*, *New absence*, ...), so you don't need the event name.
+Pick the student as the target (none: every student) and narrow it down:
+
+| Trigger | Filters |
+|---|---|
+| New grade | kind (ordinary, proposed, semester/final, text, descriptive, point, behaviour), subject, grade at most / at least (`4-` counts as 3.75; grades without a number never match a threshold) |
+| New behaviour note | positive / negative / neutral |
+| New absence | only unexcused |
+| New message | mailbox |
+| New Agenda entry | category words (`sprawdzian, kartkówka` - matched in the category and the text), subject |
+| New homework | subject |
+| Timetable change | cancelled / substitution / room change / moved, subject |
+| Agenda entry changed | changed / removed |
+| Justification decided | accepted / rejected / other status |
+| Forecast grade changed | up / down, subject |
+| School library | lent / returned |
+| Weekly AI summary ready | version (parent / student) |
+| New announcement, New school trip, New school document, Sent message read, Badge earned | - |
+
+A subject filter takes part of the name, several separated by commas; case
+and Polish letters don't matter. In the actions, the event's data is in
+`trigger` (`{{ trigger.subject }}`, `{{ trigger.value }}`,
+`{{ trigger.student }}`); the Librus item id is `trigger.item_id`, because
+`trigger.id` is the automation's own trigger id.
+
+In YAML:
+
+```yaml
+triggers:
+  - trigger: librus_synergia.new_grade
+    target:
+      device_id: <the student's device>
+    options:
+      grade_at_most: 2
+conditions:
+  - condition: librus_synergia.school_day
+    options:
+      day: tomorrow
+```
+
+**Conditions** read the student's own entities, so they say what the
+dashboard shows: *School day* (today / tomorrow), *At school*, *Test within
+24 hours*, *Lucky number is yours* (today's number is the register number),
+*Absences to justify*. With several students, *Students* says whether any
+or all of them must match.
 
 ## New items
 

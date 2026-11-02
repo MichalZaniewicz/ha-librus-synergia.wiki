@@ -12,6 +12,16 @@ The Librus client itself lives in a separate library, [**librus-synergia**](http
 
 The integration keeps the last good response of every part of Librus (in Home Assistant's own storage). If one part fails - grades, the timetable, subject names - its last good copy is shown instead of an empty sensor. If Librus doesn't answer at all, every entity keeps showing the last data (the *Connection status* sensor says `stale`) for up to 3 days; after two failed refreshes in a row the next attempts are spaced out (twice the poll interval, then four times, up to 2 hours), so an outage isn't met with a login attempt every cycle - the `librus_synergia.refresh` action still tries straight away. If Home Assistant starts while Librus is down, the data is rebuilt from the saved responses instead of the integration failing to load. Long lists in attributes (grade logs, `recent` lists, breakdowns) aren't written to the recorder's history, which keeps the database small; templates and cards read them as before.
 
+## Checking the connection
+
+Versions after 0.12.37: **Settings > System > Repairs > (⋮) System information** has a
+*Librus Synergia (unofficial)* section - whether Home Assistant reaches
+Synergia, the Librus login and Wiadomości, each student's connection status
+(`ok`, `degraded`, `stale`, `error`, the same as the *Connection status*
+sensor), the oldest last successful update, the parts of Librus that are
+failing right now, and the `librus-synergia` library version. It holds no
+names, so it's safe to paste into a bug report.
+
 ## Grade averages over the whole year
 
 The integration also writes the history of the overall and per-subject averages, rebuilt from the grades' dates, into Home Assistant's long-term statistics - so a chart covers the school year from its first grade, not just the time since you installed the integration. Add a **Statistics graph** card and pick e.g. *"Ola Kowalska - średnia Matematyka"* (statistic type *Mean*). It's rewritten whenever the grades change; it needs the Recorder, which is on by default.
