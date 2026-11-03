@@ -62,6 +62,10 @@ provider you already use in Home Assistant.
    [Weekly AI Summary Report](Blueprints) blueprint. It sends a
    short report (headline, section statuses, to-dos) or the full text. You
    choose the sections, and can limit it to weeks that need attention.
+   Telegram or WhatsApp shows only the first part? Set **Send as: One
+   message per section** - each section then arrives as its own message
+   ("(1/4)", "(2/4)"...), with the headline in the first one and the to-dos
+   in the last one.
 
 With more than one child, set it up on each child's entry. Each one gets its
 own summary, and the blueprint's title says whose it is.
