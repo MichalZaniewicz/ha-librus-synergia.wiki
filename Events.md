@@ -37,6 +37,7 @@ Pick the student as the target (none: every student) and narrow it down:
 | New Agenda entry | category words (`sprawdzian, kartkówka` - matched in the category and the text), subject |
 | New homework | subject |
 | Timetable change | cancelled / substitution / room change / moved, subject |
+| Grade changed or removed | changed / removed, subject (versions after 0.12.39) |
 | Agenda entry changed | changed / removed |
 | Justification decided | accepted / rejected / other status |
 | Forecast grade changed | up / down, subject |
@@ -91,6 +92,7 @@ or all of them must match.
 | Event | Fires when | Data |
 |---|---|---|
 | `librus_synergia_timetable_changed` | A lesson today or later newly turns up cancelled or as a substitution | `date`, `lesson_no`, `kind` (`canceled` / `substitution`), `subject_id`, `subject`, `hour_from`, `teacher`, `change` (`canceled` / `substitution` / `room_change` / `moved`), `room_changed`, `classroom`, `original_classroom`, `original_subject`, `original_teacher`, `original_date`, `original_lesson_no` |
+| `librus_synergia_grade_changed` | A grade already announced is edited by the teacher (a 1 corrected to a 5, another weight, no longer counting towards the average) or deleted from Librus - versions after 0.12.39 | `change` (`changed` / `removed`) plus the same fields as `librus_synergia_new_grade`, `kind` being the grade's kind (every kind: ordinary, point, text, descriptive, behaviour). For `changed` also `changed_fields` (from `value`, `points`, `max_points`, `weight`, `counts_to_average`) and the old values in `previous`; a renamed category or a new comment isn't an edit. Ordinary grades also carry `average_before` / `average_after`. A grade counts as removed once it is missing from two refreshes in a row; more than five changes of one kind at once (a category reweighted) and a new school year are recorded quietly |
 | `librus_synergia_agenda_changed` | An upcoming Agenda entry changes or disappears from Librus | `kind` (`changed` / `removed`), `date`, `time_from`, `content`, `category_id`, `category`, `subject_id`, `subject`; for `changed` also `changed_fields` and the old values in `previous` (e.g. a test moved to another day) |
 | `librus_synergia_justification_status` | The school decides on an absence justification you sent | `status`, `previous_status`, `accepted`, `rejected`, `date_from`, `date_to`, `justified_absences`, `message`, `teachers` |
 | `librus_synergia_forecast_changed` | A subject's forecast report-card grade moves up or down | `subject_id`, `subject`, `old`, `new`, `direction` (`up` / `down`), `average`, `percentage` (set only for a point-graded subject - then `average` is that percentage too), `sixes_to_next`, `ones_to_drop` |
