@@ -15,7 +15,8 @@ in the automation editor without knowing the event name.
   what's already there. What has been announced is saved, so something that
   arrives while Home Assistant is off still fires once it's back. Since 0.12.35, events found while
   Home Assistant is still starting are held until it has started (automations
-  armed), then fired in order - before, they could be lost.
+  armed), then fired in order, a few seconds after the start - before, they
+  could be lost.
 - Subject, teacher and category ids come with their resolved names
   (`subject_id` + `subject`, ...), so an automation doesn't need its own
   lookup.
@@ -95,7 +96,7 @@ or all of them must match.
 | `librus_synergia_grade_changed` | A grade already announced is edited by the teacher (a 1 corrected to a 5, another weight, no longer counting towards the average) or deleted from Librus - 0.12.40+ | `change` (`changed` / `removed`) plus the same fields as `librus_synergia_new_grade`, `kind` being the grade's kind (every kind: ordinary, point, text, descriptive, behaviour). For `changed` also `changed_fields` (from `value`, `points`, `max_points`, `weight`, `counts_to_average`) and the old values in `previous`; a renamed category or a new comment isn't an edit. Ordinary grades also carry `average_before` / `average_after`. A grade counts as removed once it is missing from two refreshes in a row; more than five changes of one kind at once (a category reweighted) and a new school year are recorded quietly |
 | `librus_synergia_agenda_changed` | An upcoming Agenda entry changes or disappears from Librus | `kind` (`changed` / `removed`), `date`, `time_from`, `content`, `category_id`, `category`, `subject_id`, `subject`; for `changed` also `changed_fields` and the old values in `previous` (e.g. a test moved to another day) |
 | `librus_synergia_justification_status` | The school decides on an absence justification you sent | `status`, `previous_status`, `accepted`, `rejected`, `date_from`, `date_to`, `justified_absences`, `message`, `teachers` |
-| `librus_synergia_forecast_changed` | A subject's forecast report-card grade moves up or down | `subject_id`, `subject`, `old`, `new`, `direction` (`up` / `down`), `average`, `percentage` (set only for a point-graded subject - then `average` is that percentage too), `sixes_to_next`, `ones_to_drop` |
+| `librus_synergia_forecast_changed` | A subject's forecast report-card grade moves up or down (not when you change the thresholds, the average mode or the point scales under Configure) | `subject_id`, `subject`, `old`, `new`, `direction` (`up` / `down`), `average`, `percentage` (set only for a point-graded subject - then `average` is that percentage too), `sixes_to_next`, `ones_to_drop` |
 | `librus_synergia_message_read` | A recipient reads a message you sent (sent in the last 30 days; the newest five are checked, at most once an hour) | `id`, `topic`, `receiver`, `group`, `read_date`, `send_date` |
 
 ## Other
