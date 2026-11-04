@@ -62,7 +62,8 @@ from a routine automation (unlike `get_message`).
 
 Returns `grades` (a list of `subject`, `subject_id`, `value`, `category`,
 `date`, `semester`, `comments`, `teacher`, `improves`, `improved`, newest
-first) and `count`, plus `text_grades`, `descriptive_grades` (with the
+first; an edited grade also `changed_at` and `previous`, as in the subject
+sensors' `grades`) and `count`, plus `text_grades`, `descriptive_grades` (with the
 `skill` each one is for), and `point_grades` with `points_percentage` when
 the student has any.
 
