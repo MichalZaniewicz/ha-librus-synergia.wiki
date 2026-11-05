@@ -65,7 +65,10 @@ provider you already use in Home Assistant.
    Telegram or WhatsApp shows only the first part? Set **Send as: One
    message per section** - each section then arrives as its own message
    ("(1/4)", "(2/4)"...), with the headline in the first one and the to-dos
-   in the last one.
+   in the last one. Put `{{ message }}` in your action (`{{ message_full }}`
+   works too and holds the same part). If even one section is too long -
+   CallMeBot for WhatsApp takes about 800 characters - set **Longest
+   message** (e.g. 700) and a long section is split into more messages.
 
 With more than one child, set it up on each child's entry. Each one gets its
 own summary, and the blueprint's title says whose it is.
