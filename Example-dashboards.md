@@ -1,0 +1,403 @@
+Ready-to-copy dashboards built from the [companion cards](https://github.com/MichalZaniewicz/ha-librus-synergia-cards), from a minimal one for the phone to a full one for a wall tablet. Take one as it is or as a starting point.
+
+> [!TIP]
+> Don't want to copy anything? The cards come with a **ready-made dashboard** that builds itself: **Settings → Dashboards → Add dashboard → Szkoła (Librus)**. It has a family view and a view per child ([more](https://github.com/MichalZaniewicz/ha-librus-synergia-cards#ready-made-dashboard)).
+
+## How to use one
+
+1. Install the [companion cards](https://github.com/MichalZaniewicz/ha-librus-synergia-cards) (HACS) - the integration alone has no cards.
+2. **Settings → Dashboards → Add dashboard → New dashboard from scratch**, give it a name and open it.
+3. Top right **⋮ → Edit dashboard**, then **⋮ → Raw configuration editor**.
+4. Replace everything there with the YAML of the layout you picked and **Save**.
+
+With **one child** the cards find the student on their own, so the YAML has no `device_id`. With **several children** each card needs one: the [Several children](#several-children) layout shows how - `device_id` takes the child's first name as in Home Assistant (`Ola`), case and Polish letters don't matter. The headings are in English; change them to anything you like.
+
+Every card has its own options (title, how many rows, colours, ...) in its editor: click a card in edit mode. Cards you don't need can simply be deleted.
+
+## Minimal: a phone
+
+One column for a quick look on the phone: how the school day is going, today's lessons, the next test and everything new in the gradebook, with the lucky number and unread messages as tiles.
+
+![Minimal: a phone](https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia-cards/main/docs/screenshots/examples/minimal.png)
+
+Cards: School day, Lucky number, Messages tile, Today's lessons, Next exam, What's new.
+
+<details><summary><b>YAML to copy</b></summary>
+
+```yaml
+title: School
+views:
+- title: Today
+  path: today
+  icon: mdi:school-outline
+  type: sections
+  max_columns: 1
+  sections:
+  - type: grid
+    cards:
+    - type: custom:librus-school-day-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-lucky-number-card
+      grid_options:
+        columns: 6
+    - type: custom:librus-messages-tile-card
+      grid_options:
+        columns: 6
+    - type: custom:librus-today-lessons-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-exam-countdown-card
+      max_items: 2
+      grid_options:
+        columns: 12
+    - type: custom:librus-recent-activity-card
+      max_items: 8
+      grid_options:
+        columns: 12
+```
+
+</details>
+
+## Parent: every day
+
+Three columns for the daily check: today and tomorrow, the averages with the report-card forecast and the latest grades, what needs attention (tests, absences to excuse, messages), and the week ahead with the weekly AI summary.
+
+![Parent: every day](https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia-cards/main/docs/screenshots/examples/parent.png)
+
+Cards: School day, Today's lessons, Tomorrow, Grade average, Report card forecast, Grade log, Next exam, Justifications, Messages, Announcements tile, Lucky number, Week timetable, Weekly AI summary.
+
+<details><summary><b>YAML to copy</b></summary>
+
+```yaml
+title: School
+views:
+- title: School
+  path: school
+  icon: mdi:school-outline
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Today
+      icon: mdi:calendar-today
+    - type: custom:librus-school-day-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-today-lessons-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-tomorrow-card
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Grades
+      icon: mdi:star-outline
+    - type: custom:librus-grades-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-report-card-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-grade-log-card
+      max_items: 8
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Needs attention
+      icon: mdi:bell-alert-outline
+    - type: custom:librus-exam-countdown-card
+      max_items: 3
+      grid_options:
+        columns: 12
+    - type: custom:librus-justifications-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-messages-card
+      max_items: 5
+      grid_options:
+        columns: 12
+    - type: custom:librus-announcements-tile-card
+      grid_options:
+        columns: 6
+    - type: custom:librus-lucky-number-card
+      grid_options:
+        columns: 6
+  - type: grid
+    cards:
+    - type: heading
+      heading: This week
+      icon: mdi:timetable
+    - type: custom:librus-week-timetable-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-ai-summary-card
+      grid_options:
+        columns: 12
+```
+
+</details>
+
+## Full: a wall tablet
+
+Everything at once, in seven sections - for a tablet on the wall or a desktop. A good starting point to take things away from.
+
+![Full: a wall tablet](https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia-cards/main/docs/screenshots/examples/full.png)
+
+Cards: School day, Today's schedule, Tomorrow, Lucky number, Next lesson, Grade average, Report card forecast, Grade profile, Grade log, Next exam, Test revision, Homework checklist, Agenda, Attendance, Attendance by subject, Attendance heatmap, Justifications, What's new, Messages, Announcements, Week timetable (timeline), Timetable changes, Month calendar, Weekly AI summary, Week in review.
+
+<details><summary><b>YAML to copy</b></summary>
+
+```yaml
+title: School
+views:
+- title: School
+  path: school
+  icon: mdi:school-outline
+  type: sections
+  max_columns: 4
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Today
+      icon: mdi:calendar-today
+    - type: custom:librus-school-day-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-bell-schedule-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-tomorrow-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-lucky-number-card
+      grid_options:
+        columns: 6
+    - type: custom:librus-next-lesson-tile-card
+      grid_options:
+        columns: 6
+  - type: grid
+    cards:
+    - type: heading
+      heading: Grades
+      icon: mdi:star-outline
+    - type: custom:librus-grades-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-report-card-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-grades-radar-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-grade-log-card
+      max_items: 10
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Tests and homework
+      icon: mdi:file-document-alert-outline
+    - type: custom:librus-exam-countdown-card
+      max_items: 3
+      grid_options:
+        columns: 12
+    - type: custom:librus-exam-prep-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-homework-checklist-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-agenda-card
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Attendance
+      icon: mdi:account-check-outline
+    - type: custom:librus-attendance-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-subject-attendance-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-attendance-heatmap-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-justifications-card
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Messages
+      icon: mdi:email-outline
+    - type: custom:librus-recent-activity-card
+      max_items: 10
+      grid_options:
+        columns: 12
+    - type: custom:librus-messages-card
+      max_items: 5
+      grid_options:
+        columns: 12
+    - type: custom:librus-announcements-card
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Timetable
+      icon: mdi:timetable
+    - type: custom:librus-week-timetable-card
+      layout: timeline
+      grid_options:
+        columns: 12
+    - type: custom:librus-substitutions-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-month-calendar-card
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: This week
+      icon: mdi:robot-outline
+    - type: custom:librus-ai-summary-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-week-summary-card
+      grid_options:
+        columns: 12
+```
+
+</details>
+
+## Several children
+
+A family view with every child at once - what needs attention, the first lessons tomorrow and who is at school when - and a short view per child. The screenshot shows the family view.
+
+![Several children](https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia-cards/main/docs/screenshots/examples/family.png)
+
+Cards: Family, First lesson, School hours, and per child: School day, Today's lessons, Next exam, Grade average, What's new.
+
+<details><summary><b>YAML to copy</b></summary>
+
+```yaml
+title: School
+views:
+- title: Family
+  path: family
+  icon: mdi:account-group-outline
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: All children
+      icon: mdi:account-group-outline
+    - type: custom:librus-family-card
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Mornings and pick-ups
+      icon: mdi:alarm
+    - type: custom:librus-first-lesson-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-siblings-card
+      grid_options:
+        columns: 12
+- title: Ola
+  path: ola
+  icon: mdi:school-outline
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Today
+      icon: mdi:calendar-today
+    - type: custom:librus-school-day-card
+      device_id: Ola
+      grid_options:
+        columns: 12
+    - type: custom:librus-today-lessons-card
+      device_id: Ola
+      grid_options:
+        columns: 12
+    - type: custom:librus-exam-countdown-card
+      device_id: Ola
+      max_items: 2
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Grades and news
+      icon: mdi:star-outline
+    - type: custom:librus-grades-card
+      device_id: Ola
+      grid_options:
+        columns: 12
+    - type: custom:librus-recent-activity-card
+      device_id: Ola
+      max_items: 8
+      grid_options:
+        columns: 12
+- title: Kuba
+  path: kuba
+  icon: mdi:school-outline
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Today
+      icon: mdi:calendar-today
+    - type: custom:librus-school-day-card
+      device_id: Kuba
+      grid_options:
+        columns: 12
+    - type: custom:librus-today-lessons-card
+      device_id: Kuba
+      grid_options:
+        columns: 12
+    - type: custom:librus-exam-countdown-card
+      device_id: Kuba
+      max_items: 2
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
+      heading: Grades and news
+      icon: mdi:star-outline
+    - type: custom:librus-grades-card
+      device_id: Kuba
+      grid_options:
+        columns: 12
+    - type: custom:librus-recent-activity-card
+      device_id: Kuba
+      max_items: 8
+      grid_options:
+        columns: 12
+```
+
+</details>
+
+The screenshots use made-up data. See the [card list](https://github.com/MichalZaniewicz/ha-librus-synergia-cards#cards) for all the cards and what each one shows.

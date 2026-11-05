@@ -9,6 +9,7 @@
 - [Ask Assist](Ask-Assist)
 - [Blueprints](Blueprints)
 - [Automation ideas](Automation-ideas)
+- [Example dashboards](Example-dashboards)
 
 **Reference**
 - [Entities](Entities)
