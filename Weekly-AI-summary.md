@@ -43,7 +43,7 @@ provider you already use in Home Assistant.
    |---|---|
    | **AI model** | The AI Task entity from step 1. Leave it empty to turn the feature off |
    | **Written to** | **Parent**: third person, with what you can do. **Student**: written to your child directly, encouraging. **Parent and student** (0.12.30+): two separate texts each week, one for each - see below |
-   | **Language** | **Automatic** (default) writes in Home Assistant's server language, set under *Settings → System → General* - not the language of your user profile. **Polish** or **English** (0.12.32+) force that language, e.g. a Polish summary in an English-language Home Assistant |
+   | **Language** | **Automatic** (default) writes in Home Assistant's server language, set under *Settings → System → General* - not the language of your user profile. **Polish** or **English** (0.12.32+), **Ukrainian** or **Portuguese** (after 0.12.43-beta.3) force that language, e.g. a Polish summary in an English-language Home Assistant |
    | **Day** and **Time** | When the weekly summary is written (default Sunday 18:00). It covers the 7 days up to that day and previews the 7 days after |
    | **Include messages and announcements** | Off by default. On adds the *From the school* section, but then private messages and school announcements are sent to the AI provider |
    | **Your notes for the AI** | Optional context, e.g. *"Eighth-grade exam this year, chemistry is the weaker subject"* |

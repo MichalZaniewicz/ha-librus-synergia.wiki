@@ -42,3 +42,11 @@ Since 0.12.43, a step of its own in **Configure**: for families where someone do
 - **Agenda categories** (Sprawdzian, Wycieczka...) keep their Polish names, because tests are recognised by them.
 
 The names are stored as `Librus name: your name` lines; the School sensor's `subject_names_unmatched` / `grade_category_names_unmatched` list any that no longer match.
+
+### When a line stops matching
+
+In versions after 0.12.43-beta.3: when a line in Subject and category names, Subject colours or Point grade thresholds per subject matches nothing any more (the school renamed a subject, a typo), a repair appears under **Settings → Repairs** naming the lines. **Fix** lists the student's subjects (or grade categories) again with a field for your name; colours and point scales open as text. Saving drops the lines that don't match, and the repair goes away once everything matches.
+
+## Languages
+
+The integration (entity names, Configure, actions, triggers and conditions, repairs, logbook lines, the labels of the weekly AI summary report) and the companion cards come in English, Polish, Ukrainian and Portuguese - Ukrainian and Portuguese in versions after 0.12.43-beta.3. They follow Home Assistant's language; any other falls back to English. Data from Librus stays as the school writes it: use Subject and category names above to translate subjects and grade categories, and the weekly AI summary's **Language** option to have it written in another language.
