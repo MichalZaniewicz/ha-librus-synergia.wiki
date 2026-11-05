@@ -16,11 +16,11 @@ Every card has its own options (title, how many rows, colours, ...) in its edito
 
 ## Minimal: a phone
 
-One column for a quick look on the phone: how the school day is going, today's lessons, the next test and everything new in the gradebook, with the lucky number and unread messages as tiles.
+One column for a quick look on the phone: how the school day is going, the gist of the weekly AI summary, today's lessons, the next test and everything new in the gradebook, with unread messages and announcements as tiles and the lucky number.
 
 ![Minimal: a phone](https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia-cards/main/docs/screenshots/examples/minimal.png)
 
-Cards: School day, Lucky number, Messages tile, Today's lessons, Next exam, What's new.
+Cards: School day, Weekly AI summary (short), Messages tile, Announcements tile, Today's lessons, Next exam, Lucky number, What's new.
 
 <details><summary><b>YAML to copy</b></summary>
 
@@ -38,10 +38,14 @@ views:
     - type: custom:librus-school-day-card
       grid_options:
         columns: 12
-    - type: custom:librus-lucky-number-card
+    - type: custom:librus-ai-summary-card
+      summary_only: true
+      grid_options:
+        columns: 12
+    - type: custom:librus-messages-tile-card
       grid_options:
         columns: 6
-    - type: custom:librus-messages-tile-card
+    - type: custom:librus-announcements-tile-card
       grid_options:
         columns: 6
     - type: custom:librus-today-lessons-card
@@ -49,6 +53,9 @@ views:
         columns: 12
     - type: custom:librus-exam-countdown-card
       max_items: 2
+      grid_options:
+        columns: 12
+    - type: custom:librus-lucky-number-card
       grid_options:
         columns: 12
     - type: custom:librus-recent-activity-card
@@ -61,11 +68,11 @@ views:
 
 ## Parent: every day
 
-Three columns for the daily check: today and tomorrow, the averages with the report-card forecast and the latest grades, what needs attention (tests, absences to excuse, messages), and the week ahead with the weekly AI summary.
+Three columns for the daily check: the weekly AI summary on top, today and tomorrow, the averages with the report-card forecast and the latest grades, what needs attention (tests, absences to excuse, messages) and the week's timetable.
 
 ![Parent: every day](https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia-cards/main/docs/screenshots/examples/parent.png)
 
-Cards: School day, Today's lessons, Tomorrow, Grade average, Report card forecast, Grade log, Next exam, Justifications, Messages, Announcements tile, Lucky number, Week timetable, Weekly AI summary.
+Cards: Weekly AI summary, School day, Today's lessons, Tomorrow, Grade average, Report card forecast, Grade log, Next exam, Justifications, Announcements tile, Behaviour notices tile, Messages, Lucky number, Week timetable.
 
 <details><summary><b>YAML to copy</b></summary>
 
@@ -78,6 +85,14 @@ views:
   type: sections
   max_columns: 3
   sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: This week
+      icon: mdi:robot-outline
+    - type: custom:librus-ai-summary-card
+      grid_options:
+        columns: 12
   - type: grid
     cards:
     - type: heading
@@ -119,25 +134,25 @@ views:
     - type: custom:librus-justifications-card
       grid_options:
         columns: 12
+    - type: custom:librus-announcements-tile-card
+      grid_options:
+        columns: 6
+    - type: custom:librus-behaviour-notices-tile-card
+      grid_options:
+        columns: 6
     - type: custom:librus-messages-card
       max_items: 5
       grid_options:
         columns: 12
-    - type: custom:librus-announcements-tile-card
-      grid_options:
-        columns: 6
     - type: custom:librus-lucky-number-card
       grid_options:
-        columns: 6
+        columns: 12
   - type: grid
     cards:
     - type: heading
-      heading: This week
+      heading: Timetable
       icon: mdi:timetable
     - type: custom:librus-week-timetable-card
-      grid_options:
-        columns: 12
-    - type: custom:librus-ai-summary-card
       grid_options:
         columns: 12
 ```
@@ -150,7 +165,7 @@ Everything at once, in seven sections - for a tablet on the wall or a desktop. A
 
 ![Full: a wall tablet](https://raw.githubusercontent.com/MichalZaniewicz/ha-librus-synergia-cards/main/docs/screenshots/examples/full.png)
 
-Cards: School day, Today's schedule, Tomorrow, Lucky number, Next lesson, Grade average, Report card forecast, Grade profile, Grade log, Next exam, Test revision, Homework checklist, Agenda, Attendance, Attendance by subject, Attendance heatmap, Justifications, What's new, Messages, Announcements, Week timetable (timeline), Timetable changes, Month calendar, Weekly AI summary, Week in review.
+Cards: Weekly AI summary, Week in review, School day, Today's schedule, Next lesson, Free days tile, Tomorrow, Lucky number, Grade average, Report card forecast, Grade profile, Grade log, Next exam, Test revision, Homework checklist, Agenda, Attendance, Attendance by subject, Attendance heatmap, Justifications, What's new, Messages, Announcements, Week timetable (timeline), Timetable changes, Month calendar.
 
 <details><summary><b>YAML to copy</b></summary>
 
@@ -166,6 +181,17 @@ views:
   - type: grid
     cards:
     - type: heading
+      heading: This week
+      icon: mdi:robot-outline
+    - type: custom:librus-ai-summary-card
+      grid_options:
+        columns: 12
+    - type: custom:librus-week-summary-card
+      grid_options:
+        columns: 12
+  - type: grid
+    cards:
+    - type: heading
       heading: Today
       icon: mdi:calendar-today
     - type: custom:librus-school-day-card
@@ -174,15 +200,18 @@ views:
     - type: custom:librus-bell-schedule-card
       grid_options:
         columns: 12
+    - type: custom:librus-next-lesson-tile-card
+      grid_options:
+        columns: 6
+    - type: custom:librus-free-days-tile-card
+      grid_options:
+        columns: 6
     - type: custom:librus-tomorrow-card
       grid_options:
         columns: 12
     - type: custom:librus-lucky-number-card
       grid_options:
-        columns: 6
-    - type: custom:librus-next-lesson-tile-card
-      grid_options:
-        columns: 6
+        columns: 12
   - type: grid
     cards:
     - type: heading
@@ -265,17 +294,6 @@ views:
       grid_options:
         columns: 12
     - type: custom:librus-month-calendar-card
-      grid_options:
-        columns: 12
-  - type: grid
-    cards:
-    - type: heading
-      heading: This week
-      icon: mdi:robot-outline
-    - type: custom:librus-ai-summary-card
-      grid_options:
-        columns: 12
-    - type: custom:librus-week-summary-card
       grid_options:
         columns: 12
 ```
