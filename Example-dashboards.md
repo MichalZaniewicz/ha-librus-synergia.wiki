@@ -44,10 +44,10 @@ views:
         columns: 12
     - type: custom:librus-messages-tile-card
       grid_options:
-        columns: 6
+        columns: 12
     - type: custom:librus-announcements-tile-card
       grid_options:
-        columns: 6
+        columns: 12
     - type: custom:librus-today-lessons-card
       grid_options:
         columns: 12
@@ -136,10 +136,10 @@ views:
         columns: 12
     - type: custom:librus-announcements-tile-card
       grid_options:
-        columns: 6
+        columns: 12
     - type: custom:librus-behaviour-notices-tile-card
       grid_options:
-        columns: 6
+        columns: 12
     - type: custom:librus-messages-card
       max_items: 5
       grid_options:
@@ -202,10 +202,10 @@ views:
         columns: 12
     - type: custom:librus-next-lesson-tile-card
       grid_options:
-        columns: 6
+        columns: 12
     - type: custom:librus-free-days-tile-card
       grid_options:
-        columns: 6
+        columns: 12
     - type: custom:librus-tomorrow-card
       grid_options:
         columns: 12
