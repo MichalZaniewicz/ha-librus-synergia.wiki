@@ -26,7 +26,7 @@ The agent gets eight read-only tools, and a ninth that you turn on:
 - **Behaviour.**
 - **School and class info**, incl. the lucky number, the school's documents, the books lent by the school library and how many lessons were cancelled or covered by a substitute this school year.
 - **Recent messages and announcements**, and the messages you sent.
-- **A whole message** (`librus_get_full_message`, since 0.12.47) - only with *Let Assist open whole messages* on under [Configure](Configuration). The messages list shows only the start of each text; this opens one message, for questions like *"What does she need for tomorrow's assembly?"*. **Opening a message marks it read in Librus**, exactly as opening it in the Librus app does, so the option is off by default. The tool only opens messages from the student's own lists, never one picked by guess.
+- **A whole message** (`librus_get_full_message`, since 0.12.48) - only with *Let Assist open whole messages* on under [Configure](Configuration). The messages list shows only the start of each text; this opens one message, for questions like *"What does she need for tomorrow's assembly?"*. **Opening a message marks it read in Librus**, exactly as opening it in the Librus app does, so the option is off by default. The tool only opens messages from the student's own lists, never one picked by guess.
 
 Questions like *"What should Ola revise for Friday's maths test?"* or *"What did she miss while she was ill?"* work too. They answer from data the integration
 already holds, so a question adds no Librus request (a timetable date

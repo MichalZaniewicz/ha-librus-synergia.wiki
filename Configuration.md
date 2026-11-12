@@ -21,7 +21,7 @@ Settings → Devices & services → **Librus Synergia** → **Configure**. The m
 | Fetch private messages (Wiadomości) | on | Off: the Unread messages sensor goes `unavailable` and no Wiadomości requests are made |
 | Messages to fetch per mailbox | 10 | How many of the newest messages each mailbox list holds (received, sent, archive and the others), 10-50 - and so how long the Messages card's lists can get. More means a bit more data per refresh and larger sensor attributes. Raising it doesn't announce the older messages it brings in as new |
 | Allow sending messages (beta) | off | On: the [`send_message` / `withdraw_message` services](Services#writing-messages-beta) and the Messages card's Reply / Write may write to teachers and the school. Changing it doesn't reload the integration; the Unread messages sensor shows it as `sending_enabled` |
-| Let Assist open whole messages | off | On: Assist's `librus_get_full_message` tool may open a message to read all of it ([Ask Assist](Ask-Assist)). Opening a message marks it read in Librus, as in the Librus app. Changing it doesn't reload the integration; it applies from the next conversation. Since 0.12.47 |
+| Let Assist open whole messages | off | On: Assist's `librus_get_full_message` tool may open a message to read all of it ([Ask Assist](Ask-Assist)). Opening a message marks it read in Librus, as in the Librus app. Changing it doesn't reload the integration; it applies from the next conversation. Since 0.12.48 |
 | Fetch announcements | on | Off: the Unread announcements sensor goes `unavailable` |
 | Fetch behaviour grade | on | Off: the Behaviour grade sensor goes `unavailable` |
 | Fetch descriptive grades | on | Off: the Descriptive grades sensor goes `unavailable` |
