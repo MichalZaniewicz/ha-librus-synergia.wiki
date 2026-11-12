@@ -34,7 +34,7 @@ Pick the student as the target (none: every student) and narrow it down:
 | New grade | kind (ordinary, proposed, semester/final, text, descriptive, point, behaviour), subject, grade at most / at least (`4-` counts as 3.75; grades without a number never match a threshold) |
 | New behaviour note | positive / negative / neutral |
 | New absence | only unexcused |
-| New lateness (since 0.12.47) | - |
+| New lateness (since 0.12.47) | subject |
 | New message | mailbox |
 | New Agenda entry | category words (`sprawdzian, kartkówka` - matched in the category and the text), subject |
 | New homework | subject |
