@@ -34,6 +34,7 @@ Pick the student as the target (none: every student) and narrow it down:
 | New grade | kind (ordinary, proposed, semester/final, text, descriptive, point, behaviour), subject, grade at most / at least (`4-` counts as 3.75; grades without a number never match a threshold) |
 | New behaviour note | positive / negative / neutral |
 | New absence | only unexcused |
+| New lateness (since 0.12.47) | - |
 | New message | mailbox |
 | New Agenda entry | category words (`sprawdzian, kartkówka` - matched in the category and the text), subject |
 | New homework | subject |
@@ -80,6 +81,7 @@ or all of them must match.
 | `librus_synergia_new_grade` | A new grade, including a text, descriptive, point and behaviour grade | `subject_id`, `subject`, `value`, `teacher`, `category`, `weight`, `counts_to_average`, `comments` (list), `date`, `semester`, `improves` (the value of the grade a correction replaces), `average_before` / `average_after` (the subject's average without and with this refresh's new grades, ordinary grades only - 0.12.22+), `kind` (`normal` / `semester_proposition` / `semester` / `final_proposition` / `final` / `text` / `descriptive` / `point` / `behaviour`). A descriptive grade also has `skill` (the skill it is for, the same as its `category`) and `counts_to_average: false`. The new descriptive grading some schools use for grade 1 from 2026 fires it too, also with `kind: descriptive`. A point grade (versions after 0.12.26) has the points as `value`, plus `points`, `max_points` and `percentage`. A behaviour grade (versions after 0.12.26) has no subject; `value` is the short form (`bdb`, or the points), `name` the full name (`bardzo dobre`), `month` the month it is for (`2026-10`) |
 | `librus_synergia_new_note` | A new behaviour note | `positive`, `sentiment` (`positive` / `negative` / `neutral`), `teacher`, `text` |
 | `librus_synergia_new_absence` | A new real absence (not "present"/"late") | `date`, `type`, `excused`, `lesson_no` |
+| `librus_synergia_new_late` | The student is marked late ("Spóźnienie"; since 0.12.47) - Librus counts a lateness as present, so `new_absence` never covers it | `date`, `type`, `lesson_no`, `subject_id`, `subject` |
 | `librus_synergia_new_announcement` | A new notice-board announcement | `subject`, `content` (first 500 characters; 0.12.24+) |
 | `librus_synergia_new_message` | A new Wiadomości message in the inbox, or (versions after 0.12.26) in the substitutions, alerts or justifications mailbox | `sender`, `topic`, `mailbox` (`inbox` / `substitutions` / `alerts` / `justifications`, versions after 0.12.26) |
 | `librus_synergia_new_homework` | A new Agenda entry (test, trip, meeting, ...) | `subject_id`, `subject`, `category`, `date`, `content` (first 200 characters) |
