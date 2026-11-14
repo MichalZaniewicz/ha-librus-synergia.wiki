@@ -8,6 +8,10 @@ The Librus client itself lives in a separate library, [**librus-synergia**](http
 
 **This is an unofficial integration using a private API and may violate Librus's Terms of Service. Use your own account at your own risk.**
 
+## Staying logged in
+
+Librus drops a session after about 10 minutes without a request, so with the default 20-minute refresh most refreshes find it gone. Versions after 0.12.48 renew it with Librus's own token refresh, the way the Librus website does, and log in with the password only when that fails (before, nearly every refresh was a password login). The diagnostics (**Download diagnostics** on the integration's page) show how it went since Home Assistant started: `session_renewals` counts the token refreshes and the password logins, with the time of the last of each.
+
 ## When Librus is down
 
 The integration keeps the last good response of every part of Librus (in Home Assistant's own storage). If one part fails - grades, the timetable, subject names - its last good copy is shown instead of an empty sensor. If Librus doesn't answer at all, every entity keeps showing the last data (the *Connection status* sensor says `stale`) for up to 3 days; after two failed refreshes in a row the next attempts are spaced out (twice the poll interval, then four times, up to 2 hours), so an outage isn't met with a login attempt every cycle - the `librus_synergia.refresh` action still tries straight away. If Home Assistant starts while Librus is down, the data is rebuilt from the saved responses instead of the integration failing to load. Long lists in attributes (grade logs, `recent` lists, breakdowns) aren't written to the recorder's history, which keeps the database small; templates and cards read them as before.
