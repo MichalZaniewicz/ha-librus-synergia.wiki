@@ -139,6 +139,38 @@ data:
 response_variable: result
 ```
 
+## `librus_synergia.count_lessons`
+
+How many lessons of a subject fall between two dates - "how many maths
+lessons before the test?" (versions after 0.12.48). Weeks within 12 weeks of
+this one count from the real timetable (fetched like a dashboard's,
+cancelled lessons left out); further weeks, and weeks Librus hasn't
+published yet, count from the standard weekly plan. Days off are skipped,
+and so are the lessons a part-day off frees.
+
+| Field | Description |
+|---|---|
+| `device_id` | The Librus Synergia device (student). |
+| `subject` | A subject name or part of it (`matem`), several separated by commas (`polski, angielski`), or a subject id. Case and Polish letters don't matter. A name that matches nothing is refused with the list of the student's subjects. |
+| `start_date` | Optional - the first day counted. Today if left out. |
+| `end_date` | The last day counted (included). At most a year after `start_date`. |
+| `include_cancelled` | Optional - also count lessons cancelled in the timetable (default off). |
+
+Returns `subjects` (the subjects matched), `count`, `cancelled`,
+`from_timetable`, `from_plan`, and `lessons` - each with `date`,
+`lesson_no`, `subject`, `start`, `end` (both empty for lessons from the
+weekly plan), `source` (`timetable` or `plan`) and `cancelled`.
+
+```yaml
+action: librus_synergia.count_lessons
+data:
+  device_id: 1234567890abcdef
+  subject: matematyka
+  end_date: "2026-12-04"
+response_variable: maths
+# "{{ maths.count }} lessons of maths until the test"
+```
+
 ## Writing messages (beta)
 
 Three services write to Wiadomości from the parent's account. Sending is
