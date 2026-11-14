@@ -10,7 +10,7 @@ The Librus client itself lives in a separate library, [**librus-synergia**](http
 
 ## Staying logged in
 
-Librus drops a session after about 10 minutes without a request, so with the default 20-minute refresh most refreshes find it gone. Versions after 0.12.48 renew it with Librus's own token refresh, the way the Librus website does, and log in with the password only when that fails (before, nearly every refresh was a password login). The diagnostics (**Download diagnostics** on the integration's page) show how it went since Home Assistant started: `session_renewals` counts the token refreshes and the password logins, with the time of the last of each.
+Librus drops a session after about 10 minutes without a request, so with the default 20-minute refresh most refreshes find it gone. Versions 0.12.50 and newer renew it with Librus's own token refresh, the way the Librus website does, and log in with the password only when that fails (before, nearly every refresh was a password login). The diagnostics (**Download diagnostics** on the integration's page) show how it went since Home Assistant started: `session_renewals` counts the token refreshes and the password logins, with the time of the last of each.
 
 ## When Librus is down
 

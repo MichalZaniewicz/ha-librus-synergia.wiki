@@ -122,7 +122,7 @@ after a new Agenda entry and when an entry changes.
 | `categories` | Optional - comma-separated words matched against the Agenda category, e.g. `sprawdzian, kartkówka, wycieczka, zebranie` (case and Polish letters don't matter; part of a word is enough). Parent-teacher meetings count as `zebranie`. Leave it out to copy every entry. |
 | `free_days` | Optional - also copy days off that fall on a weekday (default on). A day that frees only some lessons is copied with its own title, e.g. "Rekolekcje (lekcje 3–4)". |
 | `prefix` | Optional - put in front of every title, e.g. `Ola:` when several children share the calendar. |
-| `event_time` | Optional (versions after 0.12.48) - e.g. `07:00`: copied tests, quizzes and trips become timed events at that hour (half an hour long) instead of all-day ones, so your phone reminds you at a useful time. An entry with its own time in Librus (a meeting at 17:30) keeps it and lasts an hour; a trip over several days and days off stay all-day. Copies already in the calendar are rewritten when you turn it on or off. |
+| `event_time` | Optional (0.12.50+) - e.g. `07:00`: copied tests, quizzes and trips become timed events at that hour (half an hour long) instead of all-day ones, so your phone reminds you at a useful time. An entry with its own time in Librus (a meeting at 17:30) keeps it and lasts an hour; a trip over several days and days off stay all-day. Copies already in the calendar are rewritten when you turn it on or off. |
 | `dry_run` | Optional - only return what would change. |
 
 Returns `created`, `updated`, `deleted`, `adopted` (copies made earlier
@@ -143,7 +143,7 @@ response_variable: result
 ## `librus_synergia.count_lessons`
 
 How many lessons of a subject fall between two dates - "how many maths
-lessons before the test?" (versions after 0.12.48). Weeks within 12 weeks of
+lessons before the test?" (0.12.50+). Weeks within 12 weeks of
 this one count from the real timetable (fetched like a dashboard's,
 cancelled lessons left out); further weeks, and weeks Librus hasn't
 published yet, count from the standard weekly plan. Days off are skipped,
