@@ -46,7 +46,7 @@ meetings) from 30 days back to 6 months ahead, the days off and the school
 announcements. Not in it: grades, absences, messages, and the events of
 **Other calendars with activities** (those are your own calendars). Building
 it reads the data the integration already has - it never makes the
-integration ask Librus for more.
+integration ask Librus for more. While the integration is reloading or waiting for a new password, the link answers "try again later" (HTTP 503) instead of "not found", so a calendar app doesn't drop the subscription.
 
 The link works without logging in, so treat it like a key: anyone who has it
 can see the child's timetable. For it to work outside your home network,
@@ -68,7 +68,7 @@ Since 0.12.44, a step of its own in **Configure**: for families where someone do
 - **Grade categories**: for ordinary, point and text grades, their events and the cards. Only the name changes; the weight and whether a grade counts stay the school's.
 - **Agenda categories** (Sprawdzian, Wycieczka...) keep their Polish names, because tests are recognised by them.
 
-The names are stored as `Librus name: your name` lines; the School sensor's `subject_names_unmatched` / `grade_category_names_unmatched` list any that no longer match.
+The names are stored as `Librus name: your name` lines; the School sensor's `subject_names_unmatched` / `grade_category_names_unmatched` list any that no longer match. Saving the step keeps the names it doesn't list (a category with no grades yet, after 0.12.50).
 
 ### When a line stops matching
 
