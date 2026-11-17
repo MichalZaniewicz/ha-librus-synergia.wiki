@@ -146,7 +146,7 @@ How many lessons of a subject fall between two dates - "how many maths
 lessons before the test?" (0.12.50+). Weeks within 3 weeks of
 this one count from the real timetable (fetched like a dashboard's,
 cancelled lessons left out) - that's where a substitution or a cancelled
-lesson can already be known; further weeks (after 0.12.50; before, up to
+lesson can already be known; further weeks (since 0.12.52; before, up to
 12 weeks were fetched), and weeks Librus hasn't published yet, count from
 the standard weekly plan. A further week the integration already fetched
 for a dashboard counts from that copy. Days off are skipped,

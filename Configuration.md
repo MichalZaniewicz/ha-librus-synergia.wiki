@@ -68,7 +68,7 @@ Since 0.12.44, a step of its own in **Configure**: for families where someone do
 - **Grade categories**: for ordinary, point and text grades, their events and the cards. Only the name changes; the weight and whether a grade counts stay the school's.
 - **Agenda categories** (Sprawdzian, Wycieczka...) keep their Polish names, because tests are recognised by them.
 
-The names are stored as `Librus name: your name` lines; the School sensor's `subject_names_unmatched` / `grade_category_names_unmatched` list any that no longer match. Saving the step keeps the names it doesn't list (a category with no grades yet, after 0.12.50).
+The names are stored as `Librus name: your name` lines; the School sensor's `subject_names_unmatched` / `grade_category_names_unmatched` list any that no longer match. Saving the step keeps the names it doesn't list (a category with no grades yet, since 0.12.52).
 
 ### When a line stops matching
 
