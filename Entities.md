@@ -60,7 +60,7 @@ Events and their data are on the [Events](Events) page.
 
 | Type | Entity | Notes |
 |---|---|---|
-| `sensor` | Behaviour notices | Count of every notice, with a short `recent` attribute (the last five) including the resolved category name and sentiment (positive/negative/neutral). In versions after 0.12.54 also `positive` (praise) and `negative` (reprimands), counted over all notices; a neutral notice is in neither |
+| `sensor` | Behaviour notices | Count of every notice, with a short `recent` attribute (the last five) including the resolved category name and sentiment (positive/negative/neutral). Since 0.12.56 also `positive` (praise) and `negative` (reprimands), counted over all notices; a neutral notice is in neither |
 | `sensor` | Behaviour grade | Formal "ocena zachowania" (distinct from Behaviour notices above) - state is the most recent grade: the classic-scale short form (e.g. "bdb") or the points for a points-based school. `name` ("bardzo dobre") and the teacher's `comment` in attributes, plus a `recent` list (grade/name/category/date/comments) and `history`: every grade of the year, oldest first, with `month` - the month it is for ("YYYY-MM", read from a "za IX/26" comment, else the month it was added) - and grade/name/value/category/semester/date |
 
 ## Messages and the school
