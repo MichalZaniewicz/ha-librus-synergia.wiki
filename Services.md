@@ -178,7 +178,7 @@ response_variable: maths
 ## `librus_synergia.get_lesson_topics`
 
 The lessons held with their topics for any part of the school year,
-optionally of one subject (since 0.12.59). The Lesson topics sensor keeps
+optionally of one subject (since 0.12.60). The Lesson topics sensor keeps
 the last 31 days; this reads the whole year. It uses the topics the
 integration already has, so it makes no Librus request. The What was
 taught card uses it to go back week by week.
