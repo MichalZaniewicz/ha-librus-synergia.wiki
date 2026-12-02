@@ -175,6 +175,36 @@ response_variable: maths
 # "{{ maths.count }} lessons of maths until the test"
 ```
 
+## `librus_synergia.get_lesson_topics`
+
+The lessons held with their topics for any part of the school year,
+optionally of one subject (since 0.12.59). The Lesson topics sensor keeps
+the last 31 days; this reads the whole year. It uses the topics the
+integration already has, so it makes no Librus request. The What was
+taught card uses it to go back week by week.
+
+| Field | Description |
+|---|---|
+| `device_id` | The Librus Synergia device (student). |
+| `start_date` | Optional - the first day (included). The start of the school year if left out. |
+| `end_date` | Optional - the last day (included). Today if left out. |
+| `subject` | Optional - a subject name or part of it (`matem`), several separated by commas, or a subject id. A name that matches nothing is refused with the list of the student's subjects. |
+
+Returns `lessons` - newest day first, each with `date`, `lesson_no`,
+`subject`, `subject_id`, `topic`, `is_trip` and `absent` (the student
+missed that lesson) - and `subjects`, every subject with topics this year
+(`id`, `name`).
+
+```yaml
+action: librus_synergia.get_lesson_topics
+data:
+  device_id: 1234567890abcdef
+  subject: matematyka
+  start_date: "2026-11-01"
+response_variable: maths
+# "{{ maths.lessons | selectattr('absent') | list | count }} maths lessons missed since November"
+```
+
 ## Writing messages (beta)
 
 Three services write to Wiadomości from the parent's account. Sending is
