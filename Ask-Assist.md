@@ -18,7 +18,7 @@ Then pick that agent in Settings → Voice assistants.
 
 The agent gets nine read-only tools, and a tenth that you turn on:
 
-- **Timetable** for any day.
+- **Timetable** for any day, with the activities outside the timetable (versions after 0.12.60): Librus's own extra activities and the events of the calendars picked under *Other calendars with activities* in [Configure](Configuration) - *"What does she have after school on Monday?"*. Those calendars are read when you ask.
 - **Grades** and averages, the report-card forecast, text, descriptive and point grades.
 - **What's coming up:** tests (each with the topics to revise since the previous test, the missed lessons marked), homework (with the names of attached files), school trips, days off, and how the timetable differs from the usual plan.
 - **Lesson topics:** what was taught, and which lessons the student missed.
