@@ -10,7 +10,7 @@ split into sections:
 | **Grades** | Every grade from the week (subject, category, weight, teacher's comment), including text and descriptive grades, what went well and what didn't, and how the averages moved compared with a week earlier |
 | **Attendance** | Absences and lates, which subjects were missed, what still needs to be excused, lessons the school cancelled or covered with a substitute, subjects where at most 3 more lessons can be missed this semester |
 | **Behaviour** | Notes from the week, the behaviour grade, streaks |
-| **Next week** | Tests and other agenda entries, homework due, cancelled lessons and substitutions, free days and, after 0.12.60, activities outside the timetable (Librus's own and the calendars picked under *Other calendars with activities*) |
+| **Next week** | Tests and other agenda entries, homework due, cancelled lessons and substitutions, free days and, since 0.12.62, activities outside the timetable (Librus's own and the calendars picked under *Other calendars with activities*) |
 | **From the school** (optional) | The important points of the week's messages and announcements: meetings, trips, payments, deadlines |
 
 On top: a one-line headline and an overall status (*good* / *OK* / *needs
