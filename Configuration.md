@@ -72,7 +72,7 @@ The names are stored as `Librus name: your name` lines; the School sensor's `sub
 
 ### When a line stops matching
 
-Since 0.12.44: when a line in Subject and category names, Subject colours or Point grade thresholds per subject matches nothing any more (the school renamed a subject, a typo), a repair appears under **Settings → Repairs** naming the lines. **Fix** lists the student's subjects (or grade categories) again with a field for your name; colours and point scales open as text. Saving drops the lines that don't match, and the repair goes away once everything matches.
+Since 0.12.44: when a line in Subject and category names, Subject colours or Point grade thresholds per subject matches nothing any more (the school renamed a subject, a typo), a repair appears under **Settings → Repairs** naming the lines. **Fix** lists the student's subjects (or grade categories) again with a field for your name; colours and point scales open as text. Saving drops the lines that don't match, and the repair goes away once everything matches. Up to 0.12.62, Fix saved at once without showing the form, emptying the colours or point scales and possibly the names: update before using it.
 
 ## Languages
 
