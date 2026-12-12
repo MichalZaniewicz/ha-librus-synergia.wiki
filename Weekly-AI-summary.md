@@ -90,7 +90,7 @@ instead of one.
 
 - Only data the integration already has: no extra Librus requests. The AI
   provider receives the student's name and class, the week's grades (with
-  teachers' names and comments), the averages and the grade forecast, the
+  teachers' names and comments), the averages, the grade forecast and the teachers' proposed grades, the
   week's attendance, behaviour notes and the behaviour grade, streaks, how
   many absences are still unexcused, the topics of the lessons missed this
   week, justifications still waiting or rejected, the lessons the school

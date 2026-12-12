@@ -9,7 +9,7 @@ Documentation for the [Librus Synergia integration](https://github.com/MichalZan
 
 - **[Weekly AI summary](Weekly-AI-summary)**: a weekly school summary written by an AI model - setup, what gets sent, troubleshooting.
 - **[Ask Assist](Ask-Assist)**: asking your voice assistant about school.
-- **[Blueprints](Blueprints)**: 41 ready-made notifications and automations, with import buttons.
+- **[Blueprints](Blueprints)**: 42 ready-made notifications and automations, with import buttons.
 - **[Automation ideas](Automation-ideas)**: 16 ideas from the morning alarm to Sunday evening, with the code for each.
 - **[Example dashboards](Example-dashboards)**: four ready-to-copy layouts of the cards, from a phone to a wall tablet.
 
