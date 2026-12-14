@@ -78,6 +78,12 @@ Events and their data are on the [Events](Events) page.
 | `sensor` | School | Name, town/street, head teacher, contact details, a `bell_schedule` attribute (period number -> start/end time) and `subject_teachers` (subject -> its teachers), both derived from the timetable. Since 0.12.44 also `subject_palette` (a colour slot 1-16 of the cards' palette for each of the student's subjects), `subject_colors` (the colours picked under Configure → Subject colours) and `subject_colors_unmatched`, `subject_names_unmatched` and `grade_category_names_unmatched` (Subject names / Grade category names lines that didn't work). |
 | `sensor` | Class | Class name (e.g. "7d"), homeroom teacher, the student's `student_number` (class register number), semester/school-year boundary dates |
 
+## Child status
+
+| Type | Entity | Notes |
+|---|---|---|
+| `sensor` | Child status | Versions after 0.12.64. One look at whether something needs a parent: `ok`, `attention` or `problem` (`device_class: enum`) - the worst of the reasons that apply. **Problem**: at risk of a 1 (Grade forecast), a subject's attendance under 50%, an absence still unexcused after more than a week, no absences left in a subject this semester. **Attention**: a test or quiz within 24 hours, absences to excuse, a 1 or 2 in the last 3 days, a negative note in the last 7 days, 3 or fewer absences left in a subject, a message unread for over 2 days. Attributes: `problems` and `attentions` (how many), `reasons` (each with `rule`, `level`, `subject`, `date`, `count` and a ready `text` in Home Assistant's language) and `rules` (the ones that count). Untick reasons under **Configure → What counts towards the child status**; that applies at once, without a reload. It changes on its own at the right moment (24 hours before a test, when a message turns 2 days old), not only on a refresh |
+
 ## Streaks and rank
 
 | Type | Entity | Notes |
@@ -99,7 +105,7 @@ Events and their data are on the [Events](Events) page.
 
 | Type | Entity | Notes |
 |---|---|---|
-| `event` | New grade / New behaviour note / New absence / New lateness / Timetable change / New homework / New agenda entry / Grade changed / Agenda entry changed / Absence justification decided / New school trip / New school document / School library / New announcement / New message / Message read / Grade forecast changed / Achievement unlocked | One event entity per kind, for building automations in the UI ("When the New absence event fires") without blueprints or event names; every occurrence also lands in the logbook. The event type tells kinds apart where it matters: a note is `positive`/`negative`/`neutral`, an absence `excused`/`unexcused`, a timetable change `canceled`/`substitution`, a grade change and an agenda change `changed`/`removed`, a justification decision `accepted`/`rejected`/`changed`, a forecast change `up`/`down`, a library book `lent`/`returned`. The event's attributes carry the same details as the [bus events](https://github.com/MichalZaniewicz/ha-librus-synergia/wiki/Events) |
+| `event` | New grade / New behaviour note / New absence / New lateness / Timetable change / New homework / New agenda entry / Grade changed / Agenda entry changed / Absence justification decided / New school trip / New school document / School library / New announcement / New message / Message read / Grade forecast changed / Achievement unlocked / Child status | One event entity per kind, for building automations in the UI ("When the New absence event fires") without blueprints or event names; every occurrence also lands in the logbook. The event type tells kinds apart where it matters: a note is `positive`/`negative`/`neutral`, an absence `excused`/`unexcused`, a timetable change `canceled`/`substitution`, a grade change and an agenda change `changed`/`removed`, a justification decision `accepted`/`rejected`/`changed`, a forecast change `up`/`down`, a library book `lent`/`returned`, the child status `ok`/`attention`/`problem` (the new one). The event's attributes carry the same details as the [bus events](https://github.com/MichalZaniewicz/ha-librus-synergia/wiki/Events) |
 
 ## Diagnostics
 

@@ -45,6 +45,7 @@ Pick the student as the target (none: every student) and narrow it down:
 | Forecast grade changed | up / down, subject |
 | School library | lent / returned |
 | Weekly AI summary ready | version (parent / student) |
+| Child status changed (versions after 0.12.64) | to (OK / attention / problem) |
 | New announcement, New school trip, New school document, Sent message read, Badge earned | - |
 
 A subject filter takes part of the name, several separated by commas; case
@@ -82,6 +83,7 @@ or all of them must match.
 | `librus_synergia_new_note` | A new behaviour note | `positive`, `sentiment` (`positive` / `negative` / `neutral`), `teacher`, `text` |
 | `librus_synergia_new_absence` | A new real absence (not "present"/"late") | `date`, `type`, `excused`, `lesson_no` |
 | `librus_synergia_new_late` | The student is marked late ("Spóźnienie"; since 0.12.48) - Librus counts a lateness as present, so `new_absence` never covers it | `date`, `type`, `lesson_no`, `subject_id`, `subject` |
+| `librus_synergia_child_status_changed` | The Child status sensor moves between `ok`, `attention` and `problem` (versions after 0.12.64). Not fired for its very first state | `student`, `from`, `to`, `problems`, `attentions`, `reasons` (as in the sensor's attribute, each with a ready `text`) |
 | `librus_synergia_new_announcement` | A new notice-board announcement | `subject`, `content` (first 500 characters; 0.12.24+) |
 | `librus_synergia_new_message` | A new Wiadomości message in the inbox, or (versions after 0.12.26) in the substitutions, alerts or justifications mailbox | `sender`, `topic`, `mailbox` (`inbox` / `substitutions` / `alerts` / `justifications`, versions after 0.12.26) |
 | `librus_synergia_new_homework` | A new Agenda entry (test, trip, meeting, ...) | `subject_id`, `subject`, `category`, `date`, `content` (first 200 characters) |
