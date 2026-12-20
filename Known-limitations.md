@@ -1,7 +1,7 @@
 Almost everything this integration reads has been checked against a real account. The open points below are data the test account simply hasn't had yet. For some of them, the field names come from other open-source Librus clients' documentation of the API (see [Acknowledgments](https://github.com/MichalZaniewicz/ha-librus-synergia#acknowledgments)); no code was copied from those projects.
 
 **Waiting for real data:**
-- **Semester and year grades, proposed and final:** the fields are in Librus's grade data and these grades are left out of averages and streaks, but none have been issued yet. The first semester ends on 2027-01-31.
+- **Year-end grades, proposed and final:** the fields are in Librus's grade data and these grades are left out of averages and streaks, but none have been issued yet. Proposed semester grades and semester grades work with real data since December 2026.
 - **A rejected absence justification:** handled, but only accepted ones have been seen live.
 - **Behaviour grade on a points scale:** the classic scale (wz, bdb, db, popr, ndp, ng) is confirmed on a real account; the points variant some schools use has not been seen yet.
 - **Grade corrections ("poprawy"):** the link from a correction to the grade it replaces comes from another client's reading of the API; no correction has appeared on the test account yet.
